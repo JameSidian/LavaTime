@@ -43,6 +43,24 @@ publish-*/
 activity-*.jsonl
 *.log
 
+# Node / frontend
+node_modules/
+dist/
+.vite/
+
+# Python / backend
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.local
+*.egg-info/
+*.db
+
+# Frontend screenshot cache (session-only)
+*.local.json
+
 # macOS
 .DS_Store
 .AppleDouble

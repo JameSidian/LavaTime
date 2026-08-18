@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/nocturne-d914304f-bd67-4cb7-80b4-11aabec18316/styles.css">
+<script src="_ds/nocturne-d914304f-bd67-4cb7-80b4-11aabec18316/_ds_bundle.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+:root{
+  --color-bg:#f3f4f8; --color-surface:#fbfbfd; --color-text:#23252f;
+  --color-accent:#5d5294; --color-line:#796cbf;
+  --color-divider:color-mix(in srgb,#23252f 12%,transparent);
+  --shadow-sm:0 0 0 1px #e2e5ee;
+  --shadow-md:0 0 0 1px #e2e5ee,0 4px 12px rgba(35,37,47,.06);
+  --shadow-lg:0 0 0 1px #cfd3e5,0 14px 36px rgba(35,37,47,.13);
+}
+body{background:var(--color-bg);color:var(--color-text);margin:0;-webkit-font-smoothing:antialiased}
+a{color:var(--color-accent)}a:hover{color:#796cbf}
+.input,.select{width:100%;font:400 13px/1.4 Inter,system-ui,sans-serif;color:var(--color-text);background:var(--color-surface);border:1px solid #dcdfe9;border-radius:8px;padding:7px 9px}
+.input:focus-visible,.select:focus-visible{outline:2px solid var(--color-accent);outline-offset:1px}
+.dots{background-image:radial-gradient(#c9cddc 1px,transparent 1px);background-size:16px 16px}
+.tag{display:inline-flex;align-items:center;gap:5px;font:500 10.5px/1 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:4px 7px;border-radius:5px}
+::selection{background:color-mix(in srgb,var(--color-accent) 22%,transparent)}
+</style>
+</helmet>
+
+<div style="display:flex;min-height:100vh;font-family:Inter,system-ui,sans-serif;font-size:14px">
+
+  <aside style="width:214px;flex:none;background:#eceef4;border-right:1px solid #dfe2ec;display:flex;flex-direction:column;padding:18px 12px;position:sticky;top:0;height:100vh">
+    <div style="display:flex;align-items:center;gap:8px;padding:0 6px 16px">
+      <span style="display:block;width:15px;height:15px;border:1.5px solid #796cbf;border-radius:3px;position:relative"><span style="position:absolute;left:2px;top:6px;width:9px;height:1.5px;background:#796cbf"></span></span>
+      <span style="font-weight:600;letter-spacing:-.01em;font-size:15px">Loadpath</span>
+    </div>
+    <nav style="display:flex;flex-direction:column;gap:2px">
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="3">
+        <sc-if value="{{ n.active }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ n.go }}" style="display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:#fbfbfd;border:1px solid #dcdfe9;box-shadow:0 1px 2px rgba(35,37,47,.05);border-radius:7px;padding:7px 9px;cursor:pointer;font:500 13px Inter,sans-serif;color:#23252f">
+            <i class="ph-fill {{ n.icon }}" style="font-size:15px;color:#5d5294"></i>{{ n.label }}
+            <sc-if value="{{ n.count }}" hint-placeholder-val="{{ true }}"><span style="margin-left:auto;font:600 10px Inter,sans-serif;background:#5d5294;color:#fff;border-radius:9px;padding:2px 6px">{{ n.count }}</span></sc-if>
+          </button>
+        </sc-if>
+        <sc-if value="{{ n.idle }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ n.go }}" style="display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:7px;padding:7px 9px;cursor:pointer;font:400 13px Inter,sans-serif;color:#5a5e6d" style-hover="background:#e3e6ef">
+            <i class="ph {{ n.icon }}" style="font-size:15px;color:#75798c"></i>{{ n.label }}
+            <sc-if value="{{ n.count }}" hint-placeholder-val="{{ true }}"><span style="margin-left:auto;font:600 10px Inter,sans-serif;background:#dcdcea;color:#5d5294;border-radius:9px;padding:2px 6px">{{ n.count }}</span></sc-if>
+          </button>
+        </sc-if>
+      </sc-for>
+    </nav>
+
+    <div style="margin-top:22px;padding:0 9px">
+      <div style="font:500 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8b8f9e;margin-bottom:8px">Quick</div>
+      <button onClick="{{ openAddTask }}" class="btn btn-primary" style="width:100%;justify-content:flex-start;gap:7px;font-size:13px;color:#5d5294;border:1px solid #bdb5e4;border-radius:7px;padding:7px 9px;background:transparent;cursor:pointer" style-hover="background:#ecebf8"><i class="ph ph-plus" style="font-size:14px"></i>Add task</button>
+      <button onClick="{{ openLogStep }}" style="width:100%;display:flex;align-items:center;gap:7px;font:500 13px Inter,sans-serif;color:#5d5294;border:1px solid #bdb5e4;border-radius:7px;padding:7px 9px;background:transparent;cursor:pointer;margin-top:6px" style-hover="background:#ecebf8"><i class="ph ph-crosshair-simple" style="font-size:14px"></i>Log a step</button>
+    </div>
+
+    <div style="margin-top:auto;display:flex;align-items:center;gap:8px;padding:10px 8px 0;border-top:1px solid #dfe2ec">
+      <span style="width:26px;height:26px;flex:none;border-radius:50%;background:#5d5294;color:#fff;display:grid;place-items:center;font:600 10.5px Inter,sans-serif">JH</span>
+      <span style="line-height:1.25"><span style="display:block;font-weight:500;font-size:12.5px">James Hinsperger</span><span style="display:block;font-size:11px;color:#8b8f9e">Structural EIT</span></span>
+    </div>
+  </aside>
+
+  <main class="dots" style="flex:1;min-width:0;padding:26px 32px 90px">
+
+    <!-- ── MY WORK ── -->
+    <sc-if value="{{ isWork }}" hint-placeholder-val="{{ true }}">
+      <header style="margin-bottom:18px">
+        <h2 style="font-size:26px;margin:0 0 3px;letter-spacing:-.02em">My Work</h2>
+        <p style="margin:0;color:#6b6f7e;font-size:13px">{{ workSummary }}</p>
+      </header>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fbfbfd;border:1px solid #e2e5ee;border-radius:9px;padding:9px 11px;margin-bottom:20px;box-shadow:0 1px 2px rgba(35,37,47,.04)">
+        <span style="display:flex;align-items:center;gap:6px;flex:1;min-width:200px;border:1px solid #dcdfe9;border-radius:7px;padding:5px 9px;background:#f7f8fb">
+          <i class="ph ph-magnifying-glass" style="font-size:14px;color:#8b8f9e"></i>
+          <input value="{{ q }}" onChange="{{ setQ }}" placeholder="Search tasks, projects, steps" style="flex:1;border:0;background:transparent;outline:none;font:400 13px Inter,sans-serif;color:#23252f">
+        </span>
+        <select value="{{ fProject }}" onChange="{{ setFProject }}" class="select" style="width:auto;min-width:150px"><sc-for list="{{ projectOptions }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for></select>
+        <select value="{{ fTool }}" onChange="{{ setFTool }}" class="select" style="width:auto;min-width:120px"><sc-for list="{{ toolOptions }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for></select>
+        <select value="{{ fDate }}" onChange="{{ setFDate }}" class="select" style="width:auto;min-width:120px"><sc-for list="{{ dateOptions }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for></select>
+        <sc-if value="{{ filtersOn }}" hint-placeholder-val="{{ true }}"><button onClick="{{ clearFilters }}" style="background:transparent;border:0;color:#5d5294;font:500 12px Inter,sans-serif;cursor:pointer">Clear</button></sc-if>
+      </div>
+
+      <sc-for list="{{ myGroups }}" as="g" hint-placeholder-count="2">
+        <section style="margin-bottom:26px">
+          <div style="display:flex;align-items:baseline;gap:10px;padding-bottom:8px;border-bottom:1px solid #dfe2ec;margin-bottom:12px">
+            <span style="font:500 12px ui-monospace,Menlo,monospace;color:#5d5294">{{ g.num }}</span>
+            <button onClick="{{ g.open }}" style="background:transparent;border:0;padding:0;cursor:pointer;font:500 15px Inter,sans-serif;color:#23252f;letter-spacing:-.01em" style-hover="color:#5d5294">{{ g.name }}</button>
+            <span style="font-size:12px;color:#8b8f9e">{{ g.client }}</span>
+            <span style="margin-left:auto;display:flex;align-items:center;gap:8px">
+              <span style="font:500 11.5px Inter,sans-serif;color:#6b6f7e">{{ g.progressLabel }}</span>
+              <span style="width:74px;height:4px;border-radius:3px;background:#e0e3ed;overflow:hidden"><span style="display:block;height:100%;background:#796cbf;width:{{ g.pct }}"></span></span>
+            </span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ g.tasks }}" as="t" hint-placeholder-count="2">
+              <article style="background:#fbfbfd;border:1px solid #e2e5ee;border-radius:10px;padding:14px 16px;box-shadow:0 1px 2px rgba(35,37,47,.05)">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+                  <span style="font:500 14.5px Inter,sans-serif;letter-spacing:-.01em">{{ t.title }}</span>
+                  <sc-if value="{{ t.done }}" hint-placeholder-val="{{ true }}"><span class="tag" style="background:#e7e5fe;color:#5d5294">Complete</span></sc-if>
+                  <sc-if value="{{ t.prog }}" hint-placeholder-val="{{ true }}"><span class="tag" style="background:#e6e9f2;color:#595d6c;border:1px solid #d4d8e4">In progress</span></sc-if>
+                  <sc-if value="{{ t.todo }}" hint-placeholder-val="{{ true }}"><span class="tag" style="background:transparent;color:#8b8f9e;border:1px dashed #c9cddc">Not started</span></sc-if>
+                  <span style="margin-left:auto;display:flex;align-items:center;gap:12px;font-size:12px;color:#8b8f9e">
+                    <span>{{ t.date }}</span><span>{{ t.hoursLabel }}</span>
+                  </span>
+                </div>
+                <div style="display:flex;flex-direction:column">
+                  <sc-for list="{{ t.chain }}" as="s" hint-placeholder-count="3">
+                    <div style="display:flex;gap:11px">
+                      <span style="display:flex;flex-direction:column;align-items:center;flex:none">
+                        <span style="width:26px;height:26px;border-radius:50%;background:#f0eff9;border:1px solid #cfc9ec;display:grid;place-items:center"><i class="ph {{ s.icon }}" style="font-size:12px;color:#5d5294"></i></span>
+                        <sc-if value="{{ s.notLast }}" hint-placeholder-val="{{ true }}"><span style="flex:1;width:1px;background:#dcdfe9;margin:3px 0"></span></sc-if>
+                      </span>
+                      <button onClick="{{ s.open }}" style="flex:1;min-width:0;text-align:left;background:transparent;border:0;padding:0 0 13px;cursor:pointer" style-hover="opacity:.72">
+                        <span style="display:block;font:500 12.5px Inter,sans-serif;color:#23252f">{{ s.title }}</span>
+                        <span style="display:block;font:400 11.5px/1.5 Inter,sans-serif;color:#8b8f9e">{{ s.tool }}  ·  {{ s.meta }}</span>
+                        <sc-if value="{{ s.reasoning }}">
+                          <span style="display:block;margin-top:6px;padding:7px 10px;background:#f4f3fb;border-left:3px solid #796cbf;border-radius:0 7px 7px 0;font:400 12px/1.55 Inter,sans-serif;color:#3a3d4a;max-width:78ch">{{ s.reasoning }}</span>
+                        </sc-if>
+                      </button>
+                    </div>
+                  </sc-for>
+                  <button onClick="{{ t.log }}" style="display:flex;align-items:center;gap:9px;background:transparent;border:0;padding:0;cursor:pointer" style-hover="opacity:.7">
+                    <span style="width:26px;height:26px;flex:none;border-radius:50%;border:1px dashed #c1c6d6;display:grid;place-items:center"><i class="ph ph-plus" style="font-size:12px;color:#8b8f9e"></i></span>
+                    <span style="font:500 12px Inter,sans-serif;color:#8b8f9e">Log the next step</span>
+                  </button>
+                </div>
+              </article>
+            </sc-for>
+          </div>
+        </section>
+      </sc-for>
+      <sc-if value="{{ myEmpty }}" hint-placeholder-val="{{ true }}"><p style="color:#8b8f9e;font-size:13px">Nothing matches those filters.</p></sc-if>
+    </sc-if>
+
+    <!-- ── PROJECTS GRID ── -->
+    <sc-if value="{{ isGrid }}" hint-placeholder-val="{{ true }}">
+      <header style="margin-bottom:18px">
+        <h2 style="font-size:26px;margin:0 0 3px;letter-spacing:-.02em">Projects</h2>
+        <p style="margin:0;color:#6b6f7e;font-size:13px">{{ gridSummary }}</p>
+      </header>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:14px;max-width:1180px">
+        <sc-for list="{{ projects }}" as="p" hint-placeholder-count="3">
+          <button onClick="{{ p.open }}" style="text-align:left;background:#fbfbfd;border:1px solid #e2e5ee;border-radius:11px;padding:16px;cursor:pointer;box-shadow:0 1px 2px rgba(35,37,47,.05);display:flex;flex-direction:column;gap:11px" style-hover="box-shadow:0 0 0 1px #cfc9ec,0 8px 22px rgba(35,37,47,.09)">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font:500 12px ui-monospace,Menlo,monospace;color:#5d5294">{{ p.num }}</span>
+              <sc-if value="{{ p.active }}" hint-placeholder-val="{{ true }}"><span class="tag" style="margin-left:auto;background:#e7e5fe;color:#5d5294">Active</span></sc-if>
+              <sc-if value="{{ p.ref }}" hint-placeholder-val="{{ true }}"><span class="tag" style="margin-left:auto;background:transparent;color:#8b8f9e;border:1px dashed #c9cddc">Reference</span></sc-if>
+            </div>
+            <div>
+              <div style="font:500 16px Inter,sans-serif;letter-spacing:-.015em;line-height:1.25">{{ p.name }}</div>
+              <div style="font-size:12px;color:#8b8f9e;margin-top:2px">{{ p.client }}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:9px">
+              <span style="flex:1;height:4px;border-radius:3px;background:#e0e3ed;overflow:hidden"><span style="display:block;height:100%;background:#796cbf;width:{{ p.pct }}"></span></span>
+              <span style="font:500 11px Inter,sans-serif;color:#6b6f7e">{{ p.progressLabel }}</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <span style="display:flex">
+                <sc-for list="{{ p.people }}" as="a" hint-placeholder-count="3">
+                  <span style="width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:600 9.5px Inter,sans-serif;color:#fff;border:2px solid #fbfbfd;margin-left:-6px;background:{{ a.color }}">{{ a.initials }}</span>
+                </sc-for>
+              </span>
+              <span style="font-size:11.5px;color:#8b8f9e">{{ p.stepCountLabel }}</span>
+            </div>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- ── PROJECT HISTORY ── -->
+    <sc-if value="{{ isProject }}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{ backToGrid }}" style="display:flex;align-items:center;gap:5px;background:transparent;border:0;padding:0;cursor:pointer;color:#5d5294;font:500 12px Inter,sans-serif;margin-bottom:12px"><i class="ph ph-arrow-left" style="font-size:13px"></i>All projects</button>
+      <header style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #dfe2ec">
+        <div>
+          <div style="font:500 12px ui-monospace,Menlo,monospace;color:#5d5294;margin-bottom:3px">{{ cur.num }}</div>
+          <h2 style="font-size:26px;margin:0;letter-spacing:-.02em">{{ cur.name }}</h2>
+          <p style="margin:4px 0 0;color:#6b6f7e;font-size:13px">{{ cur.client }} · Project History</p>
+        </div>
+        <div style="margin-left:auto;display:flex;gap:24px;align-items:flex-end">
+          <span style="line-height:1.2"><span style="display:block;font:500 20px Inter,sans-serif">{{ cur.progressLabel }}</span><span style="font-size:11px;color:#8b8f9e">tasks complete</span></span>
+          <span style="line-height:1.2"><span style="display:block;font:500 20px Inter,sans-serif">{{ cur.stepTotal }}</span><span style="font-size:11px;color:#8b8f9e">steps logged</span></span>
+          <span style="line-height:1.2"><span style="display:block;font:500 20px Inter,sans-serif">{{ cur.hoursTotal }}</span><span style="font-size:11px;color:#8b8f9e">hours</span></span>
+        </div>
+      </header>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fbfbfd;border:1px solid #e2e5ee;border-radius:9px;padding:9px 11px;margin-bottom:18px">
+        <span style="display:flex;align-items:center;gap:6px;flex:1;min-width:190px;border:1px solid #dcdfe9;border-radius:7px;padding:5px 9px;background:#f7f8fb">
+          <i class="ph ph-magnifying-glass" style="font-size:14px;color:#8b8f9e"></i>
+          <input value="{{ q }}" onChange="{{ setQ }}" placeholder="Search this project" style="flex:1;border:0;background:transparent;outline:none;font:400 13px Inter,sans-serif;color:#23252f">
+        </span>
+        <select value="{{ fPerson }}" onChange="{{ setFPerson }}" class="select" style="width:auto;min-width:140px"><sc-for list="{{ personOptions }}" as="o" hint-placeholder-count="4"><option value="{{ o }}">{{ o }}</option></sc-for></select>
+        <select value="{{ fTool }}" onChange="{{ setFTool }}" class="select" style="width:auto;min-width:120px"><sc-for list="{{ toolOptions }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for></select>
+        <select value="{{ fDate }}" onChange="{{ setFDate }}" class="select" style="width:auto;min-width:120px"><sc-for list="{{ dateOptions }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for></select>
+        <button onClick="{{ openAddTask }}" style="margin-left:auto;display:flex;align-items:center;gap:6px;font:500 12.5px Inter,sans-serif;color:#5d5294;border:1px solid #bdb5e4;border-radius:7px;padding:6px 10px;background:transparent;cursor:pointer" style-hover="background:#ecebf8"><i class="ph ph-plus" style="font-size:13px"></i>Add task</button>
+      </div>
+
+      <div style="max-width:1180px;background:#fbfbfd;border:1px solid #e2e5ee;border-radius:10px;box-shadow:0 1px 2px rgba(35,37,47,.05);overflow-x:auto">
+        <div style="display:grid;grid-template-columns:minmax(200px,2.4fr) minmax(112px,1fr) 104px minmax(88px,110px) 62px 26px;align-items:center;gap:12px;padding:9px 16px;background:#f7f8fb;border-bottom:1px solid #e2e5ee;font:500 10px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8b8f9e">
+          <span>Task</span><span>Assigned to</span><span>Status</span><span>Chain</span><span style="text-align:right">Hours</span><span></span>
+        </div>
+        <sc-for list="{{ curTasks }}" as="t" hint-placeholder-count="4">
+          <div style="border-bottom:1px solid #eceef4">
+            <div style="display:grid;grid-template-columns:minmax(200px,2.4fr) minmax(112px,1fr) 104px minmax(88px,110px) 62px 26px;align-items:center;gap:12px;padding:10px 16px">
+              <button onClick="{{ t.toggle }}" style="text-align:left;background:transparent;border:0;padding:0;cursor:pointer;min-width:0" style-hover="color:#5d5294">
+                <span style="display:block;font:500 13.5px Inter,sans-serif;color:#23252f;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.title }}</span>
+                <span style="display:block;font:400 11.5px Inter,sans-serif;color:#9aa0b0">{{ t.date }}</span>
+              </button>
+              <button onClick="{{ t.reassign }}" style="display:flex;align-items:center;gap:7px;background:transparent;border:1px solid transparent;border-radius:20px;padding:3px 8px 3px 3px;cursor:pointer;min-width:0" style-hover="border-color:#cfc9ec;background:#f4f3fb">
+                <span style="width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font:600 9px Inter,sans-serif;color:#fff;background:{{ t.avatar.color }}">{{ t.avatar.initials }}</span>
+                <span style="font:400 12px Inter,sans-serif;color:#4c505e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.assignee }}</span>
+                <i class="ph ph-caret-down" style="font-size:9px;color:#9aa0b0;flex:none"></i>
+              </button>
+              <span>
+                <sc-if value="{{ t.done }}" hint-placeholder-val="{{ true }}"><span class="tag" style="background:#e7e5fe;color:#5d5294">Complete</span></sc-if>
+                <sc-if value="{{ t.prog }}" hint-placeholder-val="{{ true }}"><span class="tag" style="background:#e6e9f2;color:#595d6c;border:1px solid #d4d8e4">In progress</span></sc-if>
+                <sc-if value="{{ t.todo }}" hint-placeholder-val="{{ true }}"><span class="tag" style="background:transparent;color:#8b8f9e;border:1px dashed #c9cddc">Not started</span></sc-if>
+              </span>
+              <button onClick="{{ t.toggle }}" style="display:flex;align-items:center;gap:6px;background:transparent;border:0;padding:0;cursor:pointer;color:#5d5294" style-hover="opacity:.7">
+                <sc-for list="{{ t.glyphs }}" as="g" hint-placeholder-count="3"><i class="ph {{ g.icon }}" style="font-size:14px"></i></sc-for>
+                <sc-if value="{{ t.noSteps }}" hint-placeholder-val="{{ true }}"><span style="color:#c1c6d6;font-size:13px">—</span></sc-if>
+              </button>
+              <span style="text-align:right;font:400 11.5px ui-monospace,Menlo,monospace;color:#4c505e">{{ t.hoursLabel }}</span>
+              <button onClick="{{ t.toggle }}" style="width:24px;height:24px;display:grid;place-items:center;background:transparent;border:0;cursor:pointer;color:#9aa0b0" style-hover="color:#5d5294">
+                <sc-if value="{{ t.expanded }}"><i class="ph ph-caret-up" style="font-size:12px"></i></sc-if>
+                <sc-if value="{{ t.collapsed }}" hint-placeholder-val="{{ true }}"><i class="ph ph-caret-down" style="font-size:12px"></i></sc-if>
+              </button>
+            </div>
+            <sc-if value="{{ t.expanded }}">
+              <div style="padding:4px 16px 16px 16px;background:#f9fafc;border-top:1px solid #eceef4">
+                <p style="margin:12px 0 12px;font-size:12.5px;color:#6b6f7e;max-width:74ch">{{ t.desc }}</p>
+                <div style="display:flex;flex-direction:column">
+                  <sc-for list="{{ t.chain }}" as="s" hint-placeholder-count="3">
+                    <div style="display:flex;gap:11px">
+                      <span style="display:flex;flex-direction:column;align-items:center;flex:none">
+                        <span style="width:26px;height:26px;border-radius:50%;background:#f0eff9;border:1px solid #cfc9ec;display:grid;place-items:center"><i class="ph {{ s.icon }}" style="font-size:12px;color:#5d5294"></i></span>
+                        <sc-if value="{{ s.notLast }}" hint-placeholder-val="{{ true }}"><span style="flex:1;width:1px;background:#dcdfe9;margin:3px 0"></span></sc-if>
+                      </span>
+                      <button onClick="{{ s.open }}" style="flex:1;min-width:0;text-align:left;background:transparent;border:0;padding:0 0 13px;cursor:pointer" style-hover="opacity:.72">
+                        <span style="display:block;font:500 12.5px Inter,sans-serif;color:#23252f">{{ s.title }}</span>
+                        <span style="display:block;font:400 11.5px/1.5 Inter,sans-serif;color:#8b8f9e">{{ s.tool }}  ·  {{ s.meta }}</span>
+                        <sc-if value="{{ s.reasoning }}">
+                          <span style="display:block;margin-top:6px;padding:7px 10px;background:#f4f3fb;border-left:3px solid #796cbf;border-radius:0 7px 7px 0;font:400 12px/1.55 Inter,sans-serif;color:#3a3d4a;max-width:78ch">{{ s.reasoning }}</span>
+                        </sc-if>
+                      </button>
+                    </div>
+                  </sc-for>
+                  <sc-if value="{{ t.noSteps }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:#a3a8b6;font-style:italic">No steps logged yet</span></sc-if>
+                </div>
+                <button onClick="{{ t.log }}" style="display:flex;align-items:center;gap:9px;background:transparent;border:0;padding:0;cursor:pointer;margin-top:2px" style-hover="opacity:.7">
+                  <span style="width:26px;height:26px;flex:none;border-radius:50%;border:1px dashed #c1c6d6;display:grid;place-items:center"><i class="ph ph-plus" style="font-size:12px;color:#8b8f9e"></i></span>
+                  <span style="font:500 12px Inter,sans-serif;color:#8b8f9e">Log the next step</span>
+                </button>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- ── AI INBOX ── -->
+    <sc-if value="{{ isInbox }}" hint-placeholder-val="{{ true }}">
+      <header style="margin-bottom:16px">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:3px">
+          <h2 style="font-size:26px;margin:0;letter-spacing:-.02em">Suggested steps</h2>
+          <span class="tag" style="background:transparent;color:#5d5294;border:1px dashed #bdb5e4">Phase 2</span>
+        </div>
+        <p style="margin:0;color:#6b6f7e;font-size:13px;max-width:70ch">Everything is entered by hand in v1. Later, Loadpath watches the session and drafts steps here — confirm to log, or open one to add reasoning before it goes in. Nothing is saved until you confirm.</p>
+      </header>
+      <div style="display:flex;align-items:center;gap:10px;background:#f0eff9;border:1px solid #cfc9ec;border-radius:9px;padding:10px 13px;margin-bottom:18px;max-width:780px">
+        <span style="width:7px;height:7px;border-radius:50%;background:#796cbf;flex:none"></span>
+        <span style="font-size:12.5px;color:#4c505e">Watching Bluebeam, RISA, Excel and Outlook since 8:30 AM today.</span>
+        <button onClick="{{ toggleWatch }}" style="margin-left:auto;font:500 12px Inter,sans-serif;color:#5d5294;background:transparent;border:1px solid #bdb5e4;border-radius:6px;padding:4px 9px;cursor:pointer">{{ watchLabel }}</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:11px;max-width:780px">
+        <sc-for list="{{ drafts }}" as="d" hint-placeholder-count="3">
+          <article style="background:#fbfbfd;border:1px solid #e2e5ee;border-left:3px solid #b5abfc;border-radius:10px;padding:14px 16px;box-shadow:0 1px 2px rgba(35,37,47,.05)">
+            <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px">
+              <span style="width:28px;height:28px;border-radius:50%;background:#f0eff9;border:1px solid #cfc9ec;display:grid;place-items:center"><i class="ph {{ d.icon }}" style="font-size:14px;color:#5d5294"></i></span>
+              <span style="font:500 13.5px Inter,sans-serif">{{ d.title }}</span>
+              <span style="font:400 11px ui-monospace,Menlo,monospace;color:#9aa0b0">{{ d.time }}</span>
+              <span style="margin-left:auto;font-size:11.5px;color:#8b8f9e">{{ d.project }}</span>
+            </div>
+            <div style="font:400 11.5px ui-monospace,Menlo,monospace;color:#6b6f7e;margin-bottom:7px">{{ d.file }}</div>
+            <p style="margin:0 0 11px;font-size:12.5px;color:#4c505e;max-width:64ch">{{ d.summary }}</p>
+            <div style="display:flex;align-items:center;gap:8px">
+              <button onClick="{{ d.confirm }}" style="font:500 12.5px Inter,sans-serif;color:#5d5294;border:1px solid #5d5294;border-radius:7px;padding:6px 11px;background:transparent;cursor:pointer" style-hover="background:#ecebf8">Confirm</button>
+              <button onClick="{{ d.edit }}" style="font:500 12.5px Inter,sans-serif;color:#4c505e;border:1px solid #dcdfe9;border-radius:7px;padding:6px 11px;background:transparent;cursor:pointer" style-hover="background:#f1f2f7">Add reasoning</button>
+              <button onClick="{{ d.dismiss }}" style="margin-left:auto;font:400 12px Inter,sans-serif;color:#8b8f9e;background:transparent;border:0;cursor:pointer">Dismiss</button>
+            </div>
+          </article>
+        </sc-for>
+        <sc-if value="{{ noDrafts }}" hint-placeholder-val="{{ true }}"><p style="color:#8b8f9e;font-size:13px">Inbox clear. Everything you did today is on the record.</p></sc-if>
+      </div>
+    </sc-if>
+
+  </main>
+
+  <!-- ── WATCHER OVERLAY (quick-capture path) ── -->
+  <sc-if value="{{ showWatcher }}" hint-placeholder-val="{{ true }}">
+    <div style="position:fixed;right:22px;bottom:22px;z-index:40;display:flex;align-items:center;gap:9px;background:#23252f;color:#e9e9ed;border-radius:22px;padding:8px 10px 8px 14px;box-shadow:0 10px 28px rgba(35,37,47,.28)">
+      <span style="width:7px;height:7px;border-radius:50%;background:#b5abfc;flex:none"></span>
+      <span style="font:500 12.5px Inter,sans-serif">{{ watcherText }}</span>
+      <button onClick="{{ goInbox }}" style="font:500 12px Inter,sans-serif;color:#161826;background:#b5abfc;border:0;border-radius:15px;padding:5px 11px;cursor:pointer">Review</button>
+      <button onClick="{{ openLogStep }}" title="Log manually" style="width:26px;height:26px;display:grid;place-items:center;background:transparent;border:1px solid #4a4d5c;border-radius:50%;cursor:pointer;color:#e9e9ed"><i class="ph ph-plus" style="font-size:13px"></i></button>
+    </div>
+  </sc-if>
+
+  <!-- ── STEP DETAIL ── -->
+  <sc-if value="{{ stepOpen }}" hint-placeholder-val="{{ true }}">
+    <div onClick="{{ closeModal }}" style="position:fixed;inset:0;background:rgba(35,37,47,.34);z-index:60;display:flex;justify-content:center;align-items:flex-start;padding:38px 20px;overflow:auto">
+      <div onClick="{{ stop }}" style="width:100%;max-width:720px;background:#fbfbfd;border-radius:13px;box-shadow:0 20px 50px rgba(35,37,47,.26);overflow:hidden">
+        <div style="display:flex;align-items:center;gap:11px;padding:16px 20px;border-bottom:1px solid #e2e5ee">
+          <span style="width:36px;height:36px;border-radius:50%;background:#f0eff9;border:1px solid #cfc9ec;display:grid;place-items:center"><i class="ph {{ step.icon }}" style="font-size:17px;color:#5d5294"></i></span>
+          <span style="line-height:1.25">
+            <span style="display:block;font:500 16px Inter,sans-serif;letter-spacing:-.01em">{{ step.title }}</span>
+            <span style="display:block;font-size:11.5px;color:#8b8f9e">{{ step.crumb }}</span>
+          </span>
+          <button onClick="{{ closeModal }}" style="margin-left:auto;width:28px;height:28px;display:grid;place-items:center;background:transparent;border:1px solid #dcdfe9;border-radius:7px;cursor:pointer;color:#6b6f7e"><i class="ph ph-x" style="font-size:13px"></i></button>
+        </div>
+
+        <div style="padding:18px 20px 22px;display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <sc-if value="{{ step.file }}" hint-placeholder-val="{{ true }}">
+              <span style="display:inline-flex;align-items:center;gap:6px;background:#f1f2f7;border:1px solid #e2e5ee;border-radius:7px;padding:5px 9px;font:400 11.5px ui-monospace,Menlo,monospace;color:#4c505e"><i class="ph ph-link-simple" style="font-size:12px;color:#8b8f9e"></i>{{ step.file }}</span>
+            </sc-if>
+            <span style="display:inline-flex;align-items:center;gap:6px;background:#f1f2f7;border:1px solid #e2e5ee;border-radius:7px;padding:5px 9px;font:500 11.5px Inter,sans-serif;color:#4c505e"><i class="ph ph-clock" style="font-size:12px;color:#8b8f9e"></i>{{ step.hoursLabel }}</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;background:#f1f2f7;border:1px solid #e2e5ee;border-radius:7px;padding:5px 9px;font:500 11.5px Inter,sans-serif;color:#4c505e"><i class="ph ph-calendar-blank" style="font-size:12px;color:#8b8f9e"></i>{{ step.stamp }}</span>
+          </div>
+
+          <sc-if value="{{ step.summary }}" hint-placeholder-val="{{ true }}">
+            <div>
+              <div style="font:500 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8b8f9e;margin-bottom:5px">What happened</div>
+              <p style="margin:0;font-size:13.5px;line-height:1.6;color:#3a3d4a;max-width:66ch">{{ step.summary }}</p>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ step.reasoning }}" hint-placeholder-val="{{ true }}">
+            <section style="background:#f4f3fb;border:1px solid #cfc9ec;border-left:4px solid #796cbf;border-radius:10px;padding:16px 18px">
+              <div style="display:flex;align-items:center;gap:7px;margin-bottom:8px">
+                <i class="ph-fill ph-lightbulb-filament" style="font-size:14px;color:#5d5294"></i>
+                <span style="font:500 10.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5d5294">Critical decision &amp; reasoning</span>
+              </div>
+              <p style="margin:0;font:400 16px/1.62 Inter,sans-serif;color:#2b2d38;max-width:62ch">{{ step.reasoning }}</p>
+            </section>
+          </sc-if>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px">
+            <sc-if value="{{ step.changed }}" hint-placeholder-val="{{ true }}">
+              <div style="border-top:1px solid #e2e5ee;padding-top:9px">
+                <div style="font:500 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8b8f9e;margin-bottom:4px">What changed</div>
+                <div style="font-size:13px;color:#3a3d4a">{{ step.changed }}</div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ step.similar }}" hint-placeholder-val="{{ true }}">
+              <div style="border-top:1px solid #e2e5ee;padding-top:9px">
+                <div style="font:500 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8b8f9e;margin-bottom:4px">Similar past project</div>
+                <button onClick="{{ openSimilar }}" style="background:transparent;border:0;padding:0;cursor:pointer;font:500 13px Inter,sans-serif;color:#5d5294;text-decoration:underline;text-underline-offset:3px">{{ step.similar }}</button>
+              </div>
+            </sc-if>
+          </div>
+
+          <sc-if value="{{ step.correspondence }}" hint-placeholder-val="{{ true }}">
+            <div style="border-top:1px solid #e2e5ee;padding-top:11px">
+              <div style="font:500 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8b8f9e;margin-bottom:5px">Correspondence</div>
+              <p style="margin:0;font-size:13px;line-height:1.6;color:#3a3d4a;max-width:66ch;border-left:2px solid #dcdfe9;padding-left:11px">{{ step.correspondence }}</p>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ step.shot }}" hint-placeholder-val="{{ true }}">
+            <div>
+              <div style="font:500 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8b8f9e;margin-bottom:6px">Screenshot</div>
+              <div class="dots" style="border:1px solid #e2e5ee;border-radius:9px;height:168px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background-color:#f7f8fb">
+                <i class="ph ph-image" style="font-size:22px;color:#b2b6ca"></i>
+                <span style="font:400 11.5px ui-monospace,Menlo,monospace;color:#9aa0b0">{{ step.shot }}</span>
+                <span style="font-size:11px;color:#b2b6ca">screenshot placeholder</span>
+              </div>
+            </div>
+          </sc-if>
+
+          <div style="display:flex;align-items:center;gap:8px;border-top:1px solid #e2e5ee;padding-top:14px">
+            <sc-if value="{{ step.hasPrev }}" hint-placeholder-val="{{ true }}"><button onClick="{{ prevStep }}" style="display:flex;align-items:center;gap:5px;font:500 12.5px Inter,sans-serif;color:#4c505e;border:1px solid #dcdfe9;border-radius:7px;padding:6px 10px;background:transparent;cursor:pointer" style-hover="background:#f1f2f7"><i class="ph ph-arrow-left" style="font-size:12px"></i>{{ step.prevLabel }}</button></sc-if>
+            <sc-if value="{{ step.hasNext }}" hint-placeholder-val="{{ true }}"><button onClick="{{ nextStep }}" style="display:flex;align-items:center;gap:5px;font:500 12.5px Inter,sans-serif;color:#4c505e;border:1px solid #dcdfe9;border-radius:7px;padding:6px 10px;background:transparent;cursor:pointer" style-hover="background:#f1f2f7">{{ step.nextLabel }}<i class="ph ph-arrow-right" style="font-size:12px"></i></button></sc-if>
+            <span style="margin-left:auto;font-size:11.5px;color:#9aa0b0">{{ step.position }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ── ADD TASK ── -->
+  <sc-if value="{{ addOpen }}" hint-placeholder-val="{{ true }}">
+    <div onClick="{{ closeModal }}" style="position:fixed;inset:0;background:rgba(35,37,47,.34);z-index:60;display:flex;justify-content:center;align-items:flex-start;padding:60px 20px;overflow:auto">
+      <div onClick="{{ stop }}" style="width:100%;max-width:470px;background:#fbfbfd;border-radius:13px;box-shadow:0 20px 50px rgba(35,37,47,.26);padding:20px">
+        <div style="display:flex;align-items:center;margin-bottom:16px">
+          <h4 style="margin:0;font-size:18px;letter-spacing:-.015em">Add task</h4>
+          <button onClick="{{ closeModal }}" style="margin-left:auto;width:28px;height:28px;display:grid;place-items:center;background:transparent;border:1px solid #dcdfe9;border-radius:7px;cursor:pointer;color:#6b6f7e"><i class="ph ph-x" style="font-size:13px"></i></button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <label style="display:block"><span style="display:block;font:500 11px Inter,sans-serif;color:#6b6f7e;margin-bottom:4px">Title</span><input class="input" value="{{ nt.title }}" onChange="{{ setNtTitle }}" placeholder="e.g. Resize gridline beam per architect RFI"></label>
+          <label style="display:block"><span style="display:block;font:500 11px Inter,sans-serif;color:#6b6f7e;margin-bottom:4px">Description</span><textarea class="input" rows="3" value="{{ nt.desc }}" onChange="{{ setNtDesc }}" placeholder="What needs to happen and why" style="resize:vertical"></textarea></label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <label style="display:block"><span style="display:block;font:500 11px Inter,sans-serif;color:#6b6f7e;margin-bottom:4px">Project</span><select class="select" value="{{ nt.project }}" onChange="{{ setNtProject }}"><sc-for list="{{ projectNames }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
+            <label style="display:block"><span style="display:block;font:500 11px Inter,sans-serif;color:#6b6f7e;margin-bottom:4px">Assignee</span><select class="select" value="{{ nt.assignee }}" onChange="{{ setNtAssignee }}"><sc-for list="{{ peopleNames }}" as="o" hint-placeholder-count="4"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
+          </div>
+          <label style="display:block;max-width:200px"><span style="display:block;font:500 11px Inter,sans-serif;color:#6b6f7e;margin-bottom:4px">Due date</span><input class="input" type="date" value="{{ nt.date }}" onChange="{{ setNtDate }}"></label>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px">
+            <button onClick="{{ closeModal }}" style="font:500 13px Inter,sans-serif;color:#4c505e;border:1px solid #dcdfe9;border-radius:7px;padding:7px 13px;background:transparent;cursor:pointer">Cancel</button>
+            <button onClick="{{ saveTask }}" style="font:500 13px Inter,sans-serif;color:#5d5294;border:1px solid #5d5294;border-radius:7px;padding:7px 13px;background:transparent;cursor:pointer" style-hover="background:#ecebf8">Create task</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ── LOG A STEP ── -->
+  <sc-if value="{{ logOpen }}" hint-placeholder-val="{{ true }}">
+    <div onClick="{{ closeModal }}" style="position:fixed;inset:0;background:rgba(35,37,47,.34);z-index:60;display:flex;justify-content:center;align-items:flex-start;padding:38px 20px;overflow:auto">
+      <div onClick="{{ stop }}" style="width:100%;max-width:560px;background:#fbfbfd;border-radius:13px;box-shadow:0 20px 50px rgba(35,37,47,.26);overflow:hidden">
+        <div style="display:flex;align-items:center;padding:16px 20px;border-bottom:1px solid #e2e5ee">
+          <span style="line-height:1.25"><span style="display:block;font:500 17px Inter,sans-serif;letter-spacing:-.015em">Log a step</span><span style="display:block;font-size:11.5px;color:#8b8f9e">{{ logCrumb }}</span></span>
+          <button onClick="{{ closeModal }}" style="margin-left:auto;width:28px;height:28px;display:grid;place-items:center;background:transparent;border:1px solid #dcdfe9;border-radius:7px;cursor:pointer;color:#6b6f7e"><i class="ph ph-x" style="font-size:13px"></i></button>
+        </div>
+
+        <div style="padding:18px 20px 20px;display:flex;flex-direction:column;gap:15px">
+          <div>
+            <div style="font:500 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8b8f9e;margin-bottom:8px">Tool</div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px">
+              <sc-for list="{{ toolGrid }}" as="tg" hint-placeholder-count="8">
+                <sc-if value="{{ tg.on }}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{ tg.pick }}" style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border:1px solid #796cbf;background:#f0eff9;border-radius:9px;cursor:pointer">
+                    <i class="ph-fill {{ tg.icon }}" style="font-size:17px;color:#5d5294"></i><span style="font:500 10.5px Inter,sans-serif;color:#5d5294">{{ tg.name }}</span>
+                  </button>
+                </sc-if>
+                <sc-if value="{{ tg.off }}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{ tg.pick }}" style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border:1px solid #e2e5ee;background:transparent;border-radius:9px;cursor:pointer" style-hover="background:#f1f2f7">
+                    <i class="ph {{ tg.icon }}" style="font-size:17px;color:#75798c"></i><span style="font:400 10.5px Inter,sans-serif;color:#6b6f7e">{{ tg.name }}</span>
+                  </button>
+                </sc-if>
+              </sc-for>
+            </div>
+          </div>
+
+          <sc-if value="{{ toolPicked }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <label style="display:block"><span style="display:block;font:500 11px Inter,sans-serif;color:#6b6f7e;margin-bottom:4px">What did you do?</span><input class="input" value="{{ ns.title }}" onChange="{{ setNsTitle }}" placeholder="{{ titleHint }}"></label>
+
+              <section style="background:#f4f3fb;border:1px solid #cfc9ec;border-left:4px solid #796cbf;border-radius:10px;padding:14px 16px">
+                <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px">
+                  <i class="ph-fill ph-lightbulb-filament" style="font-size:14px;color:#5d5294"></i>
+                  <span style="font:500 10.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5d5294">Critical decision &amp; reasoning</span>
+                </div>
+                <p style="margin:0 0 8px;font-size:11.5px;color:#6b6f7e">Why this call, what the alternative was, what you traded off.</p>
+                <textarea rows="4" value="{{ ns.reasoning }}" onChange="{{ setNsReasoning }}" placeholder="Upsized the beam because…" style="width:100%;resize:vertical;font:400 14.5px/1.6 Inter,sans-serif;color:#2b2d38;background:#fbfbfd;border:1px solid #cfc9ec;border-radius:8px;padding:10px 11px"></textarea>
+                <div style="display:flex;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap">
+                  <select class="select" value="{{ ns.similar }}" onChange="{{ setNsSimilar }}" style="width:auto;min-width:190px;font-size:12px"><sc-for list="{{ similarOptions }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for></select>
+                  <sc-if value="{{ canReuse }}" hint-placeholder-val="{{ true }}">
+                    <button onClick="{{ reuseReasoning }}" style="display:flex;align-items:center;gap:6px;font:500 12px Inter,sans-serif;color:#5d5294;border:1px solid #bdb5e4;border-radius:7px;padding:6px 10px;background:transparent;cursor:pointer" style-hover="background:#ecebf8"><i class="ph ph-arrow-u-down-left" style="font-size:12px"></i>Reuse that reasoning</button>
+                  </sc-if>
+                </div>
+                <sc-if value="{{ reused }}" hint-placeholder-val="{{ true }}"><p style="margin:8px 0 0;font-size:11.5px;color:#5d5294">Pulled in from {{ ns.similar }} — edit only what differs this time.</p></sc-if>
+              </section>
+
+              <button onClick="{{ toggleMore }}" style="display:flex;align-items:center;gap:6px;background:transparent;border:0;padding:0;cursor:pointer;font:500 12.5px Inter,sans-serif;color:#5d5294;align-self:flex-start"><i class="ph {{ moreIcon }}" style="font-size:12px"></i>{{ moreLabel }}</button>
+
+              <sc-if value="{{ moreOpen }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:12px;border-top:1px solid #e2e5ee;padding-top:14px">
+                  <label style="display:block"><span style="display:block;font:500 11px Inter,sans-serif;color:#6b6f7e;margin-bottom:4px">File path</span><input class="input" value="{{ ns.file }}" onChange="{{ setNsFile }}" placeholder="/Users/jhinsperger/Desktop/220869/220869.rsm" style="font-family:ui-monospace,Menlo,monospace;font-size:12px"></label>
+                  <label style="display:block"><span style="display:block;font:500 11px Inter,sans-serif;color:#6b6f7e;margin-bottom:4px">What happened</span><textarea class="input" rows="2" value="{{ ns.summary }}" onChange="{{ setNsSummary }}" style="resize:vertical"></textarea></label>
+                  <div>
+                    <span style="display:block;font:500 11px Inter,sans-serif;color:#6b6f7e;margin-bottom:4px">Screenshot</span>
+                    <sc-if value="{{ shotUrl }}">
+                      <div style="border:1px solid #e2e5ee;border-radius:9px;overflow:hidden;background:#f7f8fb">
+                        <div style="width:100%;height:200px;background-image:url({{ shotUrl }});background-size:contain;background-repeat:no-repeat;background-position:center"></div>
+                        <div style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-top:1px solid #e2e5ee"><span style="font:400 11.5px ui-monospace,Menlo,monospace;color:#6b6f7e">{{ shotName }}</span><button onClick="{{ clearShot }}" style="margin-left:auto;font:400 11.5px Inter,sans-serif;color:#8b8f9e;background:transparent;border:0;cursor:pointer">Remove</button></div>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ noShot }}" hint-placeholder-val="{{ true }}">
+                      <label class="dots" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:104px;border:1px dashed #c1c6d6;border-radius:9px;cursor:pointer;background-color:#f7f8fb">
+                        <i class="ph ph-upload-simple" style="font-size:19px;color:#9aa0b0"></i>
+                        <span style="font-size:12px;color:#6b6f7e">Drop or choose a screenshot</span>
+                        <input type="file" accept="image/*" onChange="{{ pickShot }}" style="display:none">
+                      </label>
+                    </sc-if>
+                  </div>
+                  <div style="display:grid;grid-template-columns:120px 1fr;gap:10px">
+                    <label style="display:block"><span style="display:block;font:500 11px Inter,sans-serif;color:#6b6f7e;margin-bottom:4px">Time spent (h)</span><input class="input" value="{{ ns.hours }}" onChange="{{ setNsHours }}" placeholder="1.25"></label>
+                    <label style="display:block"><span style="display:block;font:500 11px Inter,sans-serif;color:#6b6f7e;margin-bottom:4px">What changed</span><input class="input" value="{{ ns.changed }}" onChange="{{ setNsChanged }}" placeholder="Beam size at gridline C only"></label>
+                  </div>
+                  <label style="display:block"><span style="display:block;font:500 11px Inter,sans-serif;color:#6b6f7e;margin-bottom:4px">Correspondence note</span><textarea class="input" rows="2" value="{{ ns.correspondence }}" onChange="{{ setNsCorrespondence }}" placeholder="What was said on the call" style="resize:vertical"></textarea></label>
+                </div>
+              </sc-if>
+
+              <div style="display:flex;align-items:center;gap:8px;border-top:1px solid #e2e5ee;padding-top:14px">
+                <span style="font-size:11.5px;color:#9aa0b0">{{ logHint }}</span>
+                <button onClick="{{ closeModal }}" style="margin-left:auto;font:500 13px Inter,sans-serif;color:#4c505e;border:1px solid #dcdfe9;border-radius:7px;padding:7px 13px;background:transparent;cursor:pointer">Cancel</button>
+                <button onClick="{{ saveStep }}" style="font:500 13px Inter,sans-serif;color:#5d5294;border:1px solid #5d5294;border-radius:7px;padding:7px 13px;background:transparent;cursor:pointer" style-hover="background:#ecebf8">Log step</button>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ noTool }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:12.5px;color:#9aa0b0">Pick the tool you were in. Everything else is two fields.</p></sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ── REASSIGN ── -->
+  <sc-if value="{{ reassignOpen }}" hint-placeholder-val="{{ true }}">
+    <div onClick="{{ closeModal }}" style="position:fixed;inset:0;background:rgba(35,37,47,.34);z-index:70;display:flex;justify-content:center;align-items:center;padding:20px">
+      <div onClick="{{ stop }}" style="width:100%;max-width:300px;background:#fbfbfd;border-radius:11px;box-shadow:0 18px 44px rgba(35,37,47,.26);padding:14px">
+        <div style="font:500 12px Inter,sans-serif;color:#6b6f7e;margin-bottom:9px">Reassign “{{ reassignTitle }}”</div>
+        <div style="display:flex;flex-direction:column;gap:3px">
+          <sc-for list="{{ peopleChoices }}" as="p" hint-placeholder-count="4">
+            <button onClick="{{ p.pick }}" style="display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;border:0;border-radius:7px;padding:6px 7px;cursor:pointer;font:400 13px Inter,sans-serif;color:#3a3d4a" style-hover="background:#f1f2f7">
+              <span style="width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font:600 9px Inter,sans-serif;color:#fff;background:{{ p.color }}">{{ p.initials }}</span>{{ p.name }}
+              <sc-if value="{{ p.current }}" hint-placeholder-val="{{ true }}"><i class="ph ph-check" style="margin-left:auto;font-size:13px;color:#5d5294"></i></sc-if>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ true }}">
+    <div style="position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:90;background:#23252f;color:#e9e9ed;font:500 12.5px Inter,sans-serif;padding:9px 15px;border-radius:20px;box-shadow:0 10px 26px rgba(35,37,47,.3)">{{ toast }}</div>
+  </sc-if>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showWatcher&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Prototype&quot;},&quot;defaultScreen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;My Work&quot;,&quot;Projects&quot;,&quot;Suggested steps&quot;],&quot;default&quot;:&quot;My Work&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Prototype&quot;}}">
+const TOOLS = [
+  ["Email","ph-envelope-simple"],["Bluebeam","ph-pen-nib"],["RISA","ph-chart-line-up"],["Excel","ph-table"],
+  ["Hand Calc","ph-calculator"],["PDF Markup","ph-file-pdf"],["Call","ph-phone"],["Site Visit","ph-hard-hat"]
+];
+const ICON = Object.fromEntries(TOOLS);
+const PEOPLE = {
+  "James Hinsperger": "#5d5294", "Priya Anand": "#4a6b8a", "Marcus Cole": "#7a5b46", "Dana Whitfield": "#4f6f5c"
+};
+const ini = n => n.split(" ").map(w => w[0]).join("");
+const ME = "James Hinsperger";
+
+const DATA = [
+  { num:"220869", name:"Riverside Logistics Warehouse", client:"Alder Development", status:"active", tasks:[
+    { id:"t1", title:"Resize gridline beam per architect RFI", desc:"Architect moved gridline C two feet east for a mechanical shaft. Confirm the beam works at the wider bay.",
+      assignee:ME, status:"complete", date:"Aug 12, 2026", steps:[
+      { tool:"Email", time:"8:41 AM", title:"RFI-014 from architect", summary:"Architect moved gridline C two feet east to clear a new mechanical shaft, and asked us to confirm the beam still works at the wider bay.", hours:0.25 },
+      { tool:"Bluebeam", time:"9:15 AM", title:"Markup on S-201", file:"S201_markup.pdf", summary:"Redlined the new gridline location on the structural plan for the drafting team.", hours:1.75, shot:"S201_markup_p2.png" },
+      { tool:"RISA", time:"10:02 AM", title:"RISA re-check, gridline C", file:"/Users/jhinsperger/Desktop/220869/220869.rsm",
+        summary:"Reran the beam at the new bay width to confirm capacity and deflection.",
+        reasoning:"Upsized the beam from W16x26 to W18x35. Wanted to keep the depth reasonable at the wider span and hold deflection under L/360 without adding a midspan brace, which the architect wanted to avoid.",
+        hours:1.25, changed:"Beam size at gridline C only, bearing seats unaffected.", similar:"241203",
+        correspondence:"Called the architect to understand why the move was needed — turns out they need to fit a transport truck through the wider bay.", shot:"risa_deflection_check.png" },
+      { tool:"Hand Calc", time:"11:40 AM", title:"Hand check, bearing length", file:"bearing_check.pdf",
+        summary:"Quick hand calc confirming bearing length still clears the code minimum at the new reaction.", hours:0.5 }
+    ]},
+    { id:"t2", title:"Check joist bearing at north wall", desc:"Contractor RFI on the joist seat detail at the north masonry wall.",
+      assignee:ME, status:"complete", date:"Aug 10, 2026", steps:[
+      { tool:"Email", time:"8:02 AM", title:"Contractor RFI on joist seat", summary:"Contractor found the seat angle conflicts with the bond beam course." },
+      { tool:"Excel", time:"9:30 AM", title:"Joist reaction takeoff", file:"joist_reactions.xlsx",
+        reasoning:"Kept the existing seat depth and moved the anchor down one course rather than deepening the seat — the seat change would have driven a new shop drawing cycle on joists already in fabrication.",
+        hours:0.75, changed:"Anchor elevation at north wall only." }
+    ]},
+    { id:"t3", title:"Confirm deck diaphragm at shaft opening", desc:"New shaft penetrates the roof deck; check diaphragm transfer around the opening.",
+      assignee:ME, status:"in progress", date:"Aug 14, 2026", steps:[
+      { tool:"Bluebeam", time:"1:20 PM", title:"Locate opening on S-301", file:"S301_shaft.pdf", hours:0.25 }
+    ]},
+    { id:"t4", title:"Update S-201 for revised bay", desc:"Issue the revised plan sheet with the new gridline and beam call-out.",
+      assignee:"Dana Whitfield", status:"not started", date:"Aug 18, 2026", steps:[] }
+  ]},
+  { num:"250817", name:"Maple Street Office Addition", client:"Corbin & Vale Partners", status:"active", tasks:[
+    { id:"t5", title:"Size transfer girder at grid 4", desc:"Two columns land off-grid at level 2; a transfer girder carries them to grid 4.",
+      assignee:"Priya Anand", status:"in progress", date:"Aug 13, 2026", steps:[
+      { tool:"Email", time:"9:05 AM", title:"Column offsets from architect", summary:"Confirmed the two column offsets at level 2 are final." },
+      { tool:"RISA", time:"11:15 AM", title:"Transfer girder trial sizes", file:"250817_transfer.rsm",
+        reasoning:"Running a built-up plate girder against a W40 rolled section. Leaning rolled for fabrication cost even at the depth penalty, pending ceiling clearance from the mechanical consultant.",
+        hours:2.0, changed:"Nothing issued yet — still trial sizing." }
+    ]},
+    { id:"t6", title:"Foundation check for new elevator pit", desc:"Verify bearing and pit wall reinforcing against the geotech report.",
+      assignee:"Marcus Cole", status:"not started", date:"Aug 20, 2026", steps:[] },
+    { id:"t7", title:"Coordinate roof screen framing", desc:"Mechanical screen posts need framing support at the roof.",
+      assignee:"Dana Whitfield", status:"in progress", date:"Aug 11, 2026", steps:[
+      { tool:"Call", time:"10:40 AM", title:"Mechanical coordination call", correspondence:"Mechanical confirmed the screen height drops from 8 ft to 6 ft, so the post uplift reactions come down.", hours:0.5 },
+      { tool:"Bluebeam", time:"2:10 PM", title:"Mark screen post locations", file:"S401_screen.pdf", hours:0.5 }
+    ]},
+    { id:"t8", title:"Review Priya's girder calc", desc:"Second set of eyes on the transfer girder before it goes to the PM.",
+      assignee:ME, status:"not started", date:"Aug 19, 2026", steps:[] }
+  ]},
+  { num:"241203", name:"Northfield Joist Retrofit", client:"Halden Industrial", status:"reference", tasks:[
+    { id:"t9", title:"Joist reinforcement scheme for added rooftop units", desc:"Existing bar joists reinforced for three new rooftop units.",
+      assignee:ME, status:"complete", date:"Nov 14, 2024", steps:[
+      { tool:"RISA", time:"3:15 PM", title:"Joist reinforcement, bays 4-7", file:"241203_joists.rsm",
+        summary:"Checked existing joists against new unit loads and sized reinforcement.",
+        reasoning:"Reinforced the existing joists with a bottom-chord angle rather than replacing them. Replacement meant taking the roof out of service for a week, which the owner could not accept, and the added chord area got us the capacity with the units placed near panel points.",
+        hours:3.0, changed:"Bottom chord reinforcement at bays 4 through 7." }
+    ]}
+  ]}
+];
+
+class Component extends DCLogic {
+  state = {
+    screen: "work", curProject: null, q: "",
+    fProject: "All projects", fTool: "All tools", fDate: "All dates", fPerson: "All people",
+    open: null, sel: null, reassign: null, toast: "", expanded: null,
+    data: DATA, watching: true,
+    drafts: [
+      { id:"d1", tool:"RISA", time:"1:52 PM", project:"220869", file:"/Users/jhinsperger/Desktop/220869/220869.rsm",
+        summary:"You reran the roof deck model twice and saved after the second run. Reasoning is the only thing missing." },
+      { id:"d2", tool:"Email", time:"1:15 PM", project:"220869", file:"RFI-016 — Alder Development",
+        summary:"Reply sent to the architect confirming the shaft opening dimension. Drafted as a step on \u201cConfirm deck diaphragm at shaft opening\u201d." },
+      { id:"d3", tool:"Excel", time:"11:04 AM", project:"250817", file:"screen_post_uplift.xlsx",
+        summary:"New uplift takeoff after the screen height changed. Drafted as a step on \u201cCoordinate roof screen framing\u201d." }
+    ],
+    nt: { title:"", desc:"", project:"220869 — Riverside Logistics Warehouse", assignee:ME, date:"2026-08-21" },
+    ns: { tool:"", title:"", reasoning:"", file:"", summary:"", hours:"", changed:"", correspondence:"", similar:"None" },
+    moreOpen: false, reused: false, shotUrl:"", shotName:"", logTask: null
+  };
+
+  componentDidMount(){ this.setState({ screen: this.props.defaultScreen === "Projects" ? "grid" : this.props.defaultScreen === "Suggested steps" ? "inbox" : "work" }); }
+
+  flash(msg){ this.setState({ toast: msg }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast:"" }), 2400); }
+  set(key, val){ this.setState({ [key]: val }); }
+  patch(obj, key, val){ this.setState(s => ({ [obj]: Object.assign({}, s[obj], { [key]: val }) })); }
+
+  hoursOf(t){ return (t.steps || []).reduce((a, s) => a + (s.hours || 0), 0); }
+
+  matchesTask(t, p){
+    const q = this.state.q.trim().toLowerCase();
+    if (q && !(t.title + " " + t.desc + " " + p.name + " " + p.num).toLowerCase().includes(q)) return false;
+    if (this.state.fProject !== "All projects" && !this.state.fProject.startsWith(p.num)) return false;
+    if (this.state.fTool !== "All tools" && !(t.steps || []).some(s => s.tool === this.state.fTool)) return false;
+    if (this.state.fDate !== "All dates") {
+      const y = t.date.slice(-4);
+      if (this.state.fDate === "This week" && t.date !== "Aug 12, 2026" && t.date !== "Aug 14, 2026" && t.date !== "Aug 13, 2026" && t.date !== "Aug 11, 2026") return false;
+      if (this.state.fDate === "This month" && !(y === "2026")) return false;
+      if (this.state.fDate === "Earlier" && y === "2026") return false;
+    }
+    return true;
+  }
+
+  chain(t, p){
+    const n = (t.steps || []).length;
+    return (t.steps || []).map((s, i) => {
+      const bits = [];
+      if (s.file) bits.push(s.file.split("/").pop());
+      if (s.hours) bits.push(s.hours + " h");
+      bits.push(s.time);
+      return {
+        tool: s.tool, time: s.time, icon: ICON[s.tool] || "ph-dot",
+        title: s.title, meta: bits.join("  ·  "),
+        reasoning: s.reasoning,
+        notLast: i < n - 1 || undefined,
+        open: () => this.setState({ open:"step", sel:{ p: p.num, t: t.id, i } })
+      };
+    });
+  }
+
+  taskVM(t, p){
+    const h = this.hoursOf(t);
+    return {
+      title: t.title, desc: t.desc, date: t.date, assignee: t.assignee,
+      avatar: { initials: ini(t.assignee), color: PEOPLE[t.assignee] || "#75798c" },
+      hoursLabel: h ? h.toFixed(2).replace(/\.?0+$/, "") + " h" : "—",
+      done: t.status === "complete" || undefined,
+      prog: t.status === "in progress" || undefined,
+      todo: t.status === "not started" || undefined,
+      chain: this.chain(t, p),
+      glyphs: (t.steps || []).map(s => ({ icon: ICON[s.tool] || "ph-dot" })),
+      stepCount: (t.steps || []).length ? (t.steps || []).length + " steps" : "—",
+      hasSteps: (t.steps || []).length > 0 || undefined,
+      noSteps: (t.steps || []).length === 0 || undefined,
+      expanded: (this.state.expanded === p.num + t.id) || undefined,
+      collapsed: (this.state.expanded !== p.num + t.id) || undefined,
+      toggle: () => this.setState(s => ({ expanded: s.expanded === p.num + t.id ? null : p.num + t.id })),
+      log: () => this.setState({ open:"log", logTask:{ p: p.num, t: t.id, title: t.title }, ns: Object.assign({}, this.state.ns, { tool:"" }), moreOpen:false, reused:false }),
+      reassign: () => this.setState({ reassign:{ p: p.num, t: t.id, title: t.title, who: t.assignee } })
+    };
+  }
+
+  selStep(){
+    const s = this.state.sel; if (!s) return null;
+    const p = this.state.data.find(x => x.num === s.p);
+    const t = p.tasks.find(x => x.id === s.t);
+    return { p, t, step: t.steps[s.i], i: s.i };
+  }
+
+  renderVals(){
+    const st = this.state, D = st.data;
+    const showWatcher = (this.props.showWatcher ?? false) && st.watching;
+    const nav = [
+      { key:"work", label:"My Work", icon:"ph-user-focus" },
+      { key:"grid", label:"Projects", icon:"ph-squares-four" },
+      { key:"inbox", label:"Suggested steps", icon:"ph-sparkle", count: st.drafts.length || undefined }
+    ].map(n => ({
+      label:n.label, icon:n.icon, count:n.count,
+      active: (st.screen === n.key || (n.key === "grid" && st.screen === "project")) || undefined,
+      idle: !(st.screen === n.key || (n.key === "grid" && st.screen === "project")) || undefined,
+      go: () => this.setState({ screen: n.key, curProject: null, reassign: null })
+    }));
+
+    // My Work groups
+    const myGroups = [];
+    let myCount = 0;
+    D.forEach(p => {
+      const mine = p.tasks.filter(t => t.assignee === ME);
+      const shown = mine.filter(t => this.matchesTask(t, p));
+      if (!shown.length) return;
+      const doneN = mine.filter(t => t.status === "complete").length;
+      myCount += shown.length;
+      myGroups.push({
+        num:p.num, name:p.name, client:p.client,
+        progressLabel: doneN + "/" + mine.length + " complete",
+        pct: Math.round(doneN / mine.length * 100) + "%",
+        open: () => this.setState({ screen:"project", curProject:p.num }),
+        tasks: shown.map(t => this.taskVM(t, p))
+      });
+    });
+
+    const projects = D.map(p => {
+      const doneN = p.tasks.filter(t => t.status === "complete").length;
+      const stepN = p.tasks.reduce((a, t) => a + (t.steps || []).length, 0);
+      const who = [...new Set(p.tasks.map(t => t.assignee))];
+      return {
+        num:p.num, name:p.name, client:p.client,
+        active: p.status === "active" || undefined, ref: p.status === "reference" || undefined,
+        progressLabel: doneN + "/" + p.tasks.length,
+        pct: Math.round(doneN / p.tasks.length * 100) + "%",
+        people: who.map(w => ({ initials: ini(w), color: PEOPLE[w] || "#75798c" })),
+        stepCountLabel: stepN + " steps logged",
+        open: () => this.setState({ screen:"project", curProject:p.num })
+      };
+    });
+
+    const cp = D.find(p => p.num === st.curProject) || D[0];
+    const cpDone = cp.tasks.filter(t => t.status === "complete").length;
+    const curTasks = cp.tasks
+      .filter(t => st.fPerson === "All people" || t.assignee === st.fPerson)
+      .filter(t => this.matchesTask(t, cp) || st.fProject !== "All projects")
+      .filter(t => { const q = st.q.trim().toLowerCase(); return !q || (t.title + " " + t.desc).toLowerCase().includes(q); })
+      .filter(t => st.fTool === "All tools" || (t.steps || []).some(s => s.tool === st.fTool))
+      .map(t => this.taskVM(t, cp));
+
+    const sd = this.selStep();
+    let step = {};
+    if (sd) {
+      const s = sd.step;
+      step = {
+        icon: ICON[s.tool], title: s.title, crumb: sd.p.num + " · " + sd.t.title + " · " + s.tool,
+        file: s.file, summary: s.summary, reasoning: s.reasoning, changed: s.changed,
+        similar: s.similar, correspondence: s.correspondence, shot: s.shot,
+        hoursLabel: (s.hours ? s.hours + " h" : "not logged"),
+        stamp: sd.t.date + ", " + s.time,
+        position: "Step " + (sd.i + 1) + " of " + sd.t.steps.length,
+        hasPrev: sd.i > 0 || undefined, hasNext: sd.i < sd.t.steps.length - 1 || undefined,
+        prevLabel: sd.i > 0 ? sd.t.steps[sd.i - 1].tool : "", nextLabel: sd.i < sd.t.steps.length - 1 ? sd.t.steps[sd.i + 1].tool : ""
+      };
+    }
+
+    const toolGrid = TOOLS.map(([name, icon]) => ({
+      name, icon,
+      on: st.ns.tool === name || undefined, off: st.ns.tool !== name || undefined,
+      pick: () => this.patch("ns", "tool", name)
+    }));
+
+    const refStep = D[2].tasks[0].steps[0];
+
+    return {
+      nav, isWork: st.screen === "work" || undefined, isGrid: st.screen === "grid" || undefined,
+      isProject: st.screen === "project" || undefined, isInbox: st.screen === "inbox" || undefined,
+      workSummary: myCount + " open touchpoints across " + myGroups.length + " projects · you are James Hinsperger",
+      gridSummary: D.length + " projects · " + D.reduce((a, p) => a + p.tasks.reduce((b, t) => b + t.steps.length, 0), 0) + " steps on the record",
+      myGroups, myEmpty: myGroups.length === 0 || undefined, projects,
+      cur: { num:cp.num, name:cp.name, client:cp.client, progressLabel: cpDone + "/" + cp.tasks.length,
+        stepTotal: cp.tasks.reduce((a, t) => a + t.steps.length, 0),
+        hoursTotal: cp.tasks.reduce((a, t) => a + this.hoursOf(t), 0).toFixed(2).replace(/\.?0+$/, "") },
+      curTasks,
+      q: st.q, setQ: e => this.set("q", e.target.value),
+      fProject: st.fProject, setFProject: e => this.set("fProject", e.target.value),
+      fTool: st.fTool, setFTool: e => this.set("fTool", e.target.value),
+      fDate: st.fDate, setFDate: e => this.set("fDate", e.target.value),
+      fPerson: st.fPerson, setFPerson: e => this.set("fPerson", e.target.value),
+      filtersOn: (st.q || st.fProject !== "All projects" || st.fTool !== "All tools" || st.fDate !== "All dates") || undefined,
+      clearFilters: () => this.setState({ q:"", fProject:"All projects", fTool:"All tools", fDate:"All dates", fPerson:"All people" }),
+      projectOptions: ["All projects", ...D.map(p => p.num + " — " + p.name)],
+      toolOptions: ["All tools", ...TOOLS.map(t => t[0])],
+      dateOptions: ["All dates", "This week", "This month", "Earlier"],
+      personOptions: ["All people", ...Object.keys(PEOPLE)],
+      projectNames: D.map(p => p.num + " — " + p.name),
+      peopleNames: Object.keys(PEOPLE),
+
+      backToGrid: () => this.setState({ screen:"grid", curProject:null }),
+      goInbox: () => this.setState({ screen:"inbox" }),
+      toggleWatch: () => { this.setState(s => ({ watching: !s.watching })); this.flash(st.watching ? "Watcher paused" : "Watcher on"); },
+      watchLabel: st.watching ? "Pause watching" : "Resume watching",
+      showWatcher: showWatcher || undefined,
+      watcherText: st.drafts.length ? st.drafts.length + " steps drafted from your session" : "Watching · nothing to review",
+
+      drafts: st.drafts.map(d => ({
+        icon: ICON[d.tool], title: d.title || d.tool + " — " + d.file.split("/").pop(), time: d.time,
+        project: d.project, file: d.file, summary: d.summary,
+        confirm: () => { this.setState(s => ({ drafts: s.drafts.filter(x => x.id !== d.id) })); this.flash("Step logged to " + d.project); },
+        edit: () => this.setState(s => ({ open:"log", drafts: s.drafts.filter(x => x.id !== d.id),
+          ns: { tool:d.tool, title:d.tool + " work on " + d.project, reasoning:"", file:d.file, summary:d.summary, hours:"", changed:"", correspondence:"", similar:"None" },
+          moreOpen:true, logTask:{ title:"drafted by Loadpath", p:d.project, t:null } })),
+        dismiss: () => this.setState(s => ({ drafts: s.drafts.filter(x => x.id !== d.id) }))
+      })),
+      noDrafts: st.drafts.length === 0 || undefined,
+
+      stepOpen: st.open === "step" || undefined, addOpen: st.open === "add" || undefined,
+      logOpen: st.open === "log" || undefined, reassignOpen: !!st.reassign || undefined,
+      step, closeModal: () => this.setState({ open:null, reassign:null }), stop: e => e.stopPropagation(),
+      prevStep: () => this.setState(s => ({ sel: Object.assign({}, s.sel, { i: s.sel.i - 1 }) })),
+      nextStep: () => this.setState(s => ({ sel: Object.assign({}, s.sel, { i: s.sel.i + 1 }) })),
+      openSimilar: () => this.setState({ open:null, screen:"project", curProject:"241203" }),
+      openAddTask: () => this.setState({ open:"add" }),
+      openLogStep: () => this.setState({ open:"log", logTask:null, moreOpen:false, reused:false, ns: Object.assign({}, st.ns, { tool:"" }) }),
+
+      nt: st.nt, setNtTitle: e => this.patch("nt","title",e.target.value), setNtDesc: e => this.patch("nt","desc",e.target.value),
+      setNtProject: e => this.patch("nt","project",e.target.value), setNtAssignee: e => this.patch("nt","assignee",e.target.value),
+      setNtDate: e => this.patch("nt","date",e.target.value),
+      saveTask: () => {
+        const num = st.nt.project.split(" — ")[0];
+        const title = st.nt.title.trim() || "Untitled task";
+        this.setState(s => ({
+          open:null,
+          data: s.data.map(p => p.num !== num ? p : Object.assign({}, p, { tasks: [{ id:"n"+Date.now(), title, desc:s.nt.desc, assignee:s.nt.assignee, status:"not started", date:"Aug 21, 2026", steps:[] }, ...p.tasks] })),
+          nt: Object.assign({}, s.nt, { title:"", desc:"" })
+        }));
+        this.flash("Task added to " + num);
+      },
+
+      toolGrid,
+      ns: st.ns, toolPicked: !!st.ns.tool || undefined, noTool: !st.ns.tool || undefined,
+      titleHint: st.ns.tool === "RISA" ? "RISA re-check, gridline C" : st.ns.tool === "Email" ? "RFI-014 from architect" : "Short title",
+      logCrumb: st.logTask ? st.logTask.title : "Choose where this lands as you go",
+      logHint: st.ns.reasoning.trim() ? "Reasoning captured." : "Reasoning is the field reviewers read first.",
+      setNsTitle: e => this.patch("ns","title",e.target.value),
+      setNsReasoning: e => { this.patch("ns","reasoning",e.target.value); if (st.reused) this.set("reused", false); },
+      setNsFile: e => this.patch("ns","file",e.target.value), setNsSummary: e => this.patch("ns","summary",e.target.value),
+      setNsHours: e => this.patch("ns","hours",e.target.value), setNsChanged: e => this.patch("ns","changed",e.target.value),
+      setNsCorrespondence: e => this.patch("ns","correspondence",e.target.value),
+      setNsSimilar: e => this.patch("ns","similar",e.target.value),
+      similarOptions: ["None", ...D.map(p => p.num + " — " + p.name)],
+      canReuse: (st.ns.similar !== "None") || undefined,
+      reused: st.reused || undefined,
+      reuseReasoning: () => { this.setState(s => ({ ns: Object.assign({}, s.ns, { reasoning: refStep.reasoning }), reused:true })); },
+      moreOpen: st.moreOpen || undefined, toggleMore: () => this.setState(s => ({ moreOpen: !s.moreOpen })),
+      moreLabel: st.moreOpen ? "Hide the rest" : "Add file, screenshot, time, what changed",
+      moreIcon: st.moreOpen ? "ph-caret-up" : "ph-caret-down",
+      shotUrl: st.shotUrl || undefined, noShot: !st.shotUrl || undefined, shotName: st.shotName,
+      clearShot: () => this.setState({ shotUrl:"", shotName:"" }),
+      pickShot: e => {
+        const f = e.target.files && e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => this.setState({ shotUrl: r.result, shotName: f.name });
+        r.readAsDataURL(f);
+      },
+      saveStep: () => {
+        const target = st.logTask && st.logTask.t ? st.logTask : { p: st.data[0].num, t: st.data[0].tasks[0].id };
+        const s2 = { tool: st.ns.tool, time:"3:20 PM", title: st.ns.title.trim() || st.ns.tool + " step",
+          file: st.ns.file, summary: st.ns.summary, reasoning: st.ns.reasoning, hours: parseFloat(st.ns.hours) || 0,
+          changed: st.ns.changed, correspondence: st.ns.correspondence,
+          similar: st.ns.similar !== "None" ? st.ns.similar.split(" — ")[0] : "", shot: st.shotName };
+        this.setState(s => ({
+          open:null, shotUrl:"", shotName:"", moreOpen:false, reused:false,
+          ns: { tool:"", title:"", reasoning:"", file:"", summary:"", hours:"", changed:"", correspondence:"", similar:"None" },
+          data: s.data.map(p => p.num !== target.p ? p : Object.assign({}, p, {
+            tasks: p.tasks.map(t => t.id !== target.t ? t : Object.assign({}, t, { steps: [...t.steps, s2] }))
+          }))
+        }));
+        this.flash("Step logged");
+      },
+
+      reassignTitle: st.reassign ? st.reassign.title : "",
+      peopleChoices: Object.keys(PEOPLE).map(name => ({
+        name, initials: ini(name), color: PEOPLE[name],
+        current: (st.reassign && st.reassign.who === name) || undefined,
+        pick: () => {
+          const r = st.reassign;
+          this.setState(s => ({ reassign:null, data: s.data.map(p => p.num !== r.p ? p : Object.assign({}, p, {
+            tasks: p.tasks.map(t => t.id !== r.t ? t : Object.assign({}, t, { assignee: name }))
+          })) }));
+          this.flash("Reassigned to " + name);
+        }
+      })),
+      toast: st.toast || undefined
+    };
+  }
+}
+
+</script>
+</body>
+</html>

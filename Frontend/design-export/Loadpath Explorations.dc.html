@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="_ds/nocturne-d914304f-bd67-4cb7-80b4-11aabec18316/styles.css">
+<script src="_ds/nocturne-d914304f-bd67-4cb7-80b4-11aabec18316/_ds_bundle.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+:root{--color-bg:#f3f4f8;--color-text:#23252f;--color-accent:#5d5294}
+body{margin:0;background:#eceef4;color:#23252f;font-family:Inter,system-ui,sans-serif}
+a{color:#5d5294}a:hover{color:#796cbf}
+.dv-turn{padding:40px 44px 34px;border-bottom:1px solid rgba(35,37,47,.09);scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 6px}
+.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#23252f;color:#fbfbfd;border-radius:4px;text-decoration:none}
+.dv-tname{font:600 13px/1.2 Inter,sans-serif;color:#23252f}
+.dv-axis{font:500 10px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8b8f9e;margin:26px 0 12px}
+.dv-opts{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}
+.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(35,37,47,.08);color:#23252f;border-radius:5px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11.5px/1.35 Inter,sans-serif;color:rgba(35,37,47,.58);max-width:420px}
+.dv-card{max-width:100%;background:#fbfbfd;border:1px solid rgba(35,37,47,.09);border-radius:10px;box-shadow:0 1px 3px rgba(35,37,47,.07);overflow:hidden}
+.dv-opt:target .dv-oid{background:#5d5294;color:#fbfbfd}
+.dv-next{margin:26px 0 0;font:12px/1.6 Inter,sans-serif;color:rgba(35,37,47,.5)}
+.dots{background-image:radial-gradient(#c9cddc 1px,transparent 1px);background-size:16px 16px}
+.k{font:500 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8b8f9e}
+.n{width:32px;height:32px;border-radius:50%;background:#f0eff9;border:1px solid #cfc9ec;display:grid;place-items:center}
+.tag{display:inline-flex;align-items:center;font:500 10px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:3px 6px;border-radius:5px}
+</style>
+</helmet>
+
+<section class="dv-turn" id="t1">
+  <div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">Loadpath — three axes to choose from</span></div>
+  <p style="margin:0;font:13px/1.6 Inter,sans-serif;color:rgba(35,37,47,.55);max-width:78ch">Same data throughout: task <em>Resize gridline beam per architect RFI</em> on 220869. Pick one per axis and I'll fold it into the prototype.</p>
+
+  <div class="dv-axis">Axis A — the step chain</div>
+  <div class="dv-opts">
+
+    <div class="dv-opt" id="1a">
+      <div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Connected nodes. What's in the prototype today: compact, scannable, reads left to right like a load path.</div>
+      <div class="dv-card" style="width:420px;padding:16px">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:14px"><span style="font:500 14px Inter,sans-serif">Resize gridline beam per architect RFI</span><span class="tag" style="background:#e7e5fe;color:#5d5294">Complete</span></div>
+        <div style="display:flex;align-items:flex-start">
+          <span style="display:flex;flex-direction:column;align-items:center;gap:5px;width:70px"><span class="n"><i class="ph ph-envelope-simple" style="font-size:15px;color:#5d5294"></i></span><span style="font:500 10px Inter,sans-serif">Email</span><span style="font:9.5px ui-monospace,monospace;color:#9aa0b0">8:41</span></span>
+          <span style="width:24px;height:1px;background:#c9cddc;margin-top:16px"></span>
+          <span style="display:flex;flex-direction:column;align-items:center;gap:5px;width:70px"><span class="n"><i class="ph ph-pen-nib" style="font-size:15px;color:#5d5294"></i></span><span style="font:500 10px Inter,sans-serif">Bluebeam</span><span style="font:9.5px ui-monospace,monospace;color:#9aa0b0">9:15</span></span>
+          <span style="width:24px;height:1px;background:#c9cddc;margin-top:16px"></span>
+          <span style="display:flex;flex-direction:column;align-items:center;gap:5px;width:70px"><span class="n" style="box-shadow:0 0 0 3px #e7e5fe"><i class="ph ph-chart-line-up" style="font-size:15px;color:#5d5294"></i></span><span style="font:500 10px Inter,sans-serif">RISA</span><span style="font:9.5px ui-monospace,monospace;color:#9aa0b0">10:02</span></span>
+          <span style="width:24px;height:1px;background:#c9cddc;margin-top:16px"></span>
+          <span style="display:flex;flex-direction:column;align-items:center;gap:5px;width:70px"><span class="n"><i class="ph ph-calculator" style="font-size:15px;color:#5d5294"></i></span><span style="font:500 10px Inter,sans-serif">Hand Calc</span><span style="font:9.5px ui-monospace,monospace;color:#9aa0b0">11:40</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv-opt" id="1b">
+      <div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Load-path beam. One continuous span, tools as bearing ticks below, reasoning hung above where it happened. Most literal to the metaphor, and reasoning is visible without a click.</div>
+      <div class="dv-card" style="width:520px;padding:18px 16px 14px">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:18px"><span style="font:500 14px Inter,sans-serif">Resize gridline beam per architect RFI</span><span class="tag" style="background:#e7e5fe;color:#5d5294">Complete</span></div>
+        <div style="position:relative;height:52px">
+          <div style="position:absolute;left:34px;right:34px;top:34px;height:5px;background:linear-gradient(to right,#cfc9ec,#796cbf);border-radius:2px"></div>
+          <div style="position:absolute;left:150px;top:0;width:220px;padding:0 0 7px;border-bottom:1px dashed #bdb5e4">
+            <span style="font:400 11px/1.45 Inter,sans-serif;color:#4c505e">“W16x26 → W18x35 to hold L/360 without a midspan brace.”</span>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:0 12px">
+          <span style="display:flex;flex-direction:column;align-items:center;gap:4px;width:78px"><i class="ph ph-envelope-simple" style="font-size:16px;color:#5d5294"></i><span style="font:500 10px Inter,sans-serif">Email</span><span style="font:9.5px ui-monospace,monospace;color:#9aa0b0">8:41 AM</span></span>
+          <span style="display:flex;flex-direction:column;align-items:center;gap:4px;width:78px"><i class="ph ph-pen-nib" style="font-size:16px;color:#5d5294"></i><span style="font:500 10px Inter,sans-serif">Bluebeam</span><span style="font:9.5px ui-monospace,monospace;color:#9aa0b0">9:15 AM</span></span>
+          <span style="display:flex;flex-direction:column;align-items:center;gap:4px;width:78px"><i class="ph-fill ph-chart-line-up" style="font-size:16px;color:#5d5294"></i><span style="font:600 10px Inter,sans-serif;color:#5d5294">RISA</span><span style="font:9.5px ui-monospace,monospace;color:#9aa0b0">10:02 AM</span></span>
+          <span style="display:flex;flex-direction:column;align-items:center;gap:4px;width:78px"><i class="ph ph-calculator" style="font-size:16px;color:#5d5294"></i><span style="font:500 10px Inter,sans-serif">Hand Calc</span><span style="font:9.5px ui-monospace,monospace;color:#9aa0b0">11:40 AM</span></span>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:12px;padding-top:9px;border-top:1px solid #eceef4;font:11px Inter,sans-serif;color:#8b8f9e"><span>Trigger</span><span>Resolution · 3.75 h</span></div>
+      </div>
+    </div>
+
+    <div class="dv-opt" id="1c">
+      <div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Vertical rail. Denser per step, room for a summary line each, scales past six or seven steps where a row would wrap. Best for the review read.</div>
+      <div class="dv-card" style="width:400px;padding:16px">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:14px"><span style="font:500 14px Inter,sans-serif">Resize gridline beam per RFI</span><span class="tag" style="background:#e7e5fe;color:#5d5294">Complete</span></div>
+        <div style="display:flex;flex-direction:column">
+          <div style="display:flex;gap:11px"><span style="display:flex;flex-direction:column;align-items:center;flex:none"><span class="n" style="width:26px;height:26px"><i class="ph ph-envelope-simple" style="font-size:12px;color:#5d5294"></i></span><span style="flex:1;width:1px;background:#dcdfe9;margin:3px 0"></span></span><span style="padding-bottom:12px"><span style="display:block;font:500 12.5px Inter,sans-serif">RFI-014 from architect</span><span style="display:block;font:11.5px/1.5 Inter,sans-serif;color:#8b8f9e">Gridline C moved 2'-0" east · 8:41 AM</span></span></div>
+          <div style="display:flex;gap:11px"><span style="display:flex;flex-direction:column;align-items:center;flex:none"><span class="n" style="width:26px;height:26px"><i class="ph ph-pen-nib" style="font-size:12px;color:#5d5294"></i></span><span style="flex:1;width:1px;background:#dcdfe9;margin:3px 0"></span></span><span style="padding-bottom:12px"><span style="display:block;font:500 12.5px Inter,sans-serif">Markup on S-201</span><span style="display:block;font:11.5px/1.5 Inter,sans-serif;color:#8b8f9e">S201_markup.pdf · 9:15 AM</span></span></div>
+          <div style="display:flex;gap:11px"><span style="display:flex;flex-direction:column;align-items:center;flex:none"><span class="n" style="width:26px;height:26px;box-shadow:0 0 0 3px #e7e5fe"><i class="ph ph-chart-line-up" style="font-size:12px;color:#5d5294"></i></span><span style="flex:1;width:1px;background:#dcdfe9;margin:3px 0"></span></span><span style="padding-bottom:12px"><span style="display:block;font:500 12.5px Inter,sans-serif">RISA re-check, gridline C</span><span style="display:block;font:11.5px/1.5 Inter,sans-serif;color:#8b8f9e">220869.rsm · 1.25 h · 10:02 AM</span><span style="display:block;margin-top:6px;padding:7px 9px;background:#f4f3fb;border-left:3px solid #796cbf;border-radius:0 7px 7px 0;font:11.5px/1.5 Inter,sans-serif;color:#3a3d4a">W16x26 → W18x35 to hold deflection under L/360 without a midspan brace.</span></span></div>
+          <div style="display:flex;gap:11px"><span style="flex:none"><span class="n" style="width:26px;height:26px"><i class="ph ph-calculator" style="font-size:12px;color:#5d5294"></i></span></span><span><span style="display:block;font:500 12.5px Inter,sans-serif">Hand check, bearing length</span><span style="display:block;font:11.5px/1.5 Inter,sans-serif;color:#8b8f9e">bearing_check.pdf · 0.5 h · 11:40 AM</span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dv-axis">Axis B — logging a step</div>
+  <div class="dv-opts">
+
+    <div class="dv-opt" id="1d">
+      <div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a>Two-field express. Tool, then one box. Everything else is inferred or filled later. Lowest friction, and it's what the prototype ships with.</div>
+      <div class="dv-card" style="width:360px;padding:16px">
+        <div style="font:500 15px Inter,sans-serif;margin-bottom:12px">Log a step</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px">
+          <span style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border:1px solid #e2e5ee;border-radius:8px"><i class="ph ph-envelope-simple" style="font-size:15px;color:#75798c"></i><span style="font:10px Inter,sans-serif;color:#6b6f7e">Email</span></span>
+          <span style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border:1px solid #e2e5ee;border-radius:8px"><i class="ph ph-pen-nib" style="font-size:15px;color:#75798c"></i><span style="font:10px Inter,sans-serif;color:#6b6f7e">Bluebeam</span></span>
+          <span style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border:1px solid #796cbf;background:#f0eff9;border-radius:8px"><i class="ph-fill ph-chart-line-up" style="font-size:15px;color:#5d5294"></i><span style="font:500 10px Inter,sans-serif;color:#5d5294">RISA</span></span>
+          <span style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border:1px solid #e2e5ee;border-radius:8px"><i class="ph ph-calculator" style="font-size:15px;color:#75798c"></i><span style="font:10px Inter,sans-serif;color:#6b6f7e">Calc</span></span>
+        </div>
+        <div style="background:#f4f3fb;border:1px solid #cfc9ec;border-left:4px solid #796cbf;border-radius:9px;padding:12px 13px">
+          <span class="k" style="color:#5d5294">Critical decision &amp; reasoning</span>
+          <div style="margin-top:7px;background:#fbfbfd;border:1px solid #cfc9ec;border-radius:7px;padding:9px 10px;font:14px/1.55 Inter,sans-serif;color:#9aa0b0">Upsized the beam because…</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:12px"><span style="font:11.5px Inter,sans-serif;color:#9aa0b0">File and time auto-filled</span><span style="margin-left:auto;font:500 12.5px Inter,sans-serif;color:#5d5294;border:1px solid #5d5294;border-radius:7px;padding:6px 12px">Log step</span></div>
+      </div>
+    </div>
+
+    <div class="dv-opt" id="1e">
+      <div class="dv-olabel"><a class="dv-oid" href="#1e">1e</a>Confirm a draft. The watcher already wrote the step; the engineer only supplies the one thing software can't infer. Fewest keystrokes of the three.</div>
+      <div class="dv-card" style="width:380px;padding:16px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><span class="n" style="width:26px;height:26px"><i class="ph ph-chart-line-up" style="font-size:12px;color:#5d5294"></i></span><span style="font:500 13.5px Inter,sans-serif">RISA re-check, gridline C</span><span style="margin-left:auto;font:10px ui-monospace,monospace;color:#9aa0b0">10:02 AM</span></div>
+        <div style="display:flex;flex-direction:column;gap:5px;padding:11px 12px;background:#f7f8fb;border:1px solid #e2e5ee;border-radius:9px;margin-bottom:12px">
+          <span style="display:flex;gap:7px;font:11.5px Inter,sans-serif;color:#4c505e"><i class="ph ph-check" style="color:#5d5294"></i>220869.rsm · saved twice · 1.25 h tracked</span>
+          <span style="display:flex;gap:7px;font:11.5px Inter,sans-serif;color:#4c505e"><i class="ph ph-check" style="color:#5d5294"></i>Task: Resize gridline beam per architect RFI</span>
+          <span style="display:flex;gap:7px;font:11.5px Inter,sans-serif;color:#4c505e"><i class="ph ph-check" style="color:#5d5294"></i>Screenshot captured at save</span>
+        </div>
+        <div style="background:#f4f3fb;border:1px solid #cfc9ec;border-left:4px solid #796cbf;border-radius:9px;padding:12px 13px">
+          <span class="k" style="color:#5d5294">Only you can answer this</span>
+          <div style="margin-top:6px;font:12px/1.5 Inter,sans-serif;color:#6b6f7e">Why W18x35 over W16x26?</div>
+          <div style="margin-top:7px;background:#fbfbfd;border:1px solid #cfc9ec;border-radius:7px;padding:9px 10px;font:14px/1.55 Inter,sans-serif;color:#9aa0b0">One or two sentences is plenty…</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px"><span style="font:500 12.5px Inter,sans-serif;color:#5d5294;border:1px solid #5d5294;border-radius:7px;padding:6px 12px">Confirm</span><span style="font:500 12.5px Inter,sans-serif;color:#4c505e;border:1px solid #dcdfe9;border-radius:7px;padding:6px 12px">Edit details</span><span style="margin-left:auto;align-self:center;font:12px Inter,sans-serif;color:#8b8f9e">Dismiss</span></div>
+      </div>
+    </div>
+
+    <div class="dv-opt" id="1f">
+      <div class="dv-olabel"><a class="dv-oid" href="#1f">1f</a>Full record, one column. Every field from the brief visible at once. Most friction, but the right default for a task that will be reviewed or sealed.</div>
+      <div class="dv-card" style="width:340px;padding:16px;display:flex;flex-direction:column;gap:10px">
+        <div style="font:500 15px Inter,sans-serif">Log a step — RISA</div>
+        <span><span class="k">Title</span><div style="margin-top:3px;border:1px solid #dcdfe9;border-radius:7px;padding:7px 9px;font:12.5px Inter,sans-serif;color:#3a3d4a">RISA re-check, gridline C</div></span>
+        <span><span class="k">File path</span><div style="margin-top:3px;border:1px solid #dcdfe9;border-radius:7px;padding:7px 9px;font:11.5px ui-monospace,monospace;color:#3a3d4a">…/220869/220869.rsm</div></span>
+        <span><span class="k">What happened</span><div style="margin-top:3px;border:1px solid #dcdfe9;border-radius:7px;padding:7px 9px;height:38px;font:12px/1.5 Inter,sans-serif;color:#3a3d4a">Reran the beam at the new bay width.</div></span>
+        <div style="background:#f4f3fb;border:1px solid #cfc9ec;border-left:4px solid #796cbf;border-radius:9px;padding:11px 12px"><span class="k" style="color:#5d5294">Critical decision &amp; reasoning</span><div style="margin-top:6px;background:#fbfbfd;border:1px solid #cfc9ec;border-radius:7px;padding:8px 9px;height:52px;font:13px/1.55 Inter,sans-serif;color:#3a3d4a">Upsized W16x26 → W18x35…</div><div style="margin-top:8px;display:flex;gap:6px;align-items:center"><span style="font:11px Inter,sans-serif;color:#6b6f7e;border:1px solid #dcdfe9;border-radius:6px;padding:4px 7px;background:#fbfbfd">241203 — Northfield</span><span style="font:500 11px Inter,sans-serif;color:#5d5294;border:1px solid #bdb5e4;border-radius:6px;padding:4px 7px">Reuse reasoning</span></div></div>
+        <div style="display:grid;grid-template-columns:88px 1fr;gap:8px"><span><span class="k">Time</span><div style="margin-top:3px;border:1px solid #dcdfe9;border-radius:7px;padding:7px 9px;font:12.5px Inter,sans-serif">1.25</div></span><span><span class="k">What changed</span><div style="margin-top:3px;border:1px solid #dcdfe9;border-radius:7px;padding:7px 9px;font:12.5px Inter,sans-serif;color:#3a3d4a">Beam at gridline C</div></span></div>
+        <span><span class="k">Screenshot</span><div class="dots" style="margin-top:3px;border:1px dashed #c1c6d6;border-radius:8px;height:58px;display:grid;place-items:center;background-color:#f7f8fb"><span style="font:11.5px Inter,sans-serif;color:#8b8f9e">Drop or choose</span></div></span>
+        <span><span class="k">Correspondence</span><div style="margin-top:3px;border:1px solid #dcdfe9;border-radius:7px;padding:7px 9px;height:32px;font:12px Inter,sans-serif;color:#3a3d4a">Called the architect…</div></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="dv-axis">Axis C — Project History</div>
+  <div class="dv-opts">
+
+    <div class="dv-opt" id="1g">
+      <div class="dv-olabel"><a class="dv-oid" href="#1g">1g</a>Card feed. One card per task with its chain inline. Reads well at four or five tasks; the prototype's current view.</div>
+      <div class="dv-card" style="width:440px;padding:16px;display:flex;flex-direction:column;gap:10px">
+        <div style="border:1px solid #e2e5ee;border-radius:9px;padding:12px 13px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:9px"><span style="width:22px;height:22px;border-radius:50%;background:#5d5294;color:#fff;display:grid;place-items:center;font:600 9px Inter,sans-serif">JH</span><span style="font:500 13px Inter,sans-serif">Resize gridline beam per RFI</span><span class="tag" style="background:#e7e5fe;color:#5d5294;margin-left:auto">Complete</span></div>
+          <div style="display:flex;gap:6px">
+            <span class="n" style="width:24px;height:24px"><i class="ph ph-envelope-simple" style="font-size:11px;color:#5d5294"></i></span><span class="n" style="width:24px;height:24px"><i class="ph ph-pen-nib" style="font-size:11px;color:#5d5294"></i></span><span class="n" style="width:24px;height:24px"><i class="ph ph-chart-line-up" style="font-size:11px;color:#5d5294"></i></span><span class="n" style="width:24px;height:24px"><i class="ph ph-calculator" style="font-size:11px;color:#5d5294"></i></span>
+          </div>
+        </div>
+        <div style="border:1px solid #e2e5ee;border-radius:9px;padding:12px 13px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:9px"><span style="width:22px;height:22px;border-radius:50%;background:#4a6b8a;color:#fff;display:grid;place-items:center;font:600 9px Inter,sans-serif">PA</span><span style="font:500 13px Inter,sans-serif">Size transfer girder at grid 4</span><span class="tag" style="background:#e6e9f2;color:#595d6c;margin-left:auto">In progress</span></div>
+          <div style="display:flex;gap:6px"><span class="n" style="width:24px;height:24px"><i class="ph ph-envelope-simple" style="font-size:11px;color:#5d5294"></i></span><span class="n" style="width:24px;height:24px"><i class="ph ph-chart-line-up" style="font-size:11px;color:#5d5294"></i></span></div>
+        </div>
+        <div style="border:1px dashed #d4d8e4;border-radius:9px;padding:12px 13px;display:flex;align-items:center;gap:8px"><span style="width:22px;height:22px;border-radius:50%;background:#7a5b46;color:#fff;display:grid;place-items:center;font:600 9px Inter,sans-serif">MC</span><span style="font:500 13px Inter,sans-serif;color:#6b6f7e">Foundation check, elevator pit</span><span class="tag" style="color:#8b8f9e;border:1px dashed #c9cddc;margin-left:auto">Not started</span></div>
+      </div>
+    </div>
+
+    <div class="dv-opt" id="1h">
+      <div class="dv-olabel"><a class="dv-oid" href="#1h">1h</a>Dense table. Twenty tasks on one screen, sortable, chain compressed to a glyph strip. The PM view for a busy job.</div>
+      <div class="dv-card" style="width:520px">
+        <div style="display:grid;grid-template-columns:1fr 108px 88px 96px 58px;gap:0;font:500 10px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8b8f9e;padding:10px 14px;border-bottom:1px solid #e2e5ee;background:#f7f8fb"><span>Task</span><span>Who</span><span>Status</span><span>Chain</span><span style="text-align:right">Hours</span></div>
+        <div style="display:grid;grid-template-columns:1fr 108px 88px 96px 58px;align-items:center;padding:10px 14px;border-bottom:1px solid #eceef4;font:12.5px Inter,sans-serif"><span>Resize gridline beam per RFI</span><span style="color:#4c505e">J. Hinsperger</span><span class="tag" style="background:#e7e5fe;color:#5d5294">Done</span><span style="display:flex;gap:4px;color:#5d5294"><i class="ph ph-envelope-simple"></i><i class="ph ph-pen-nib"></i><i class="ph ph-chart-line-up"></i><i class="ph ph-calculator"></i></span><span style="text-align:right;font-family:ui-monospace,monospace;font-size:11.5px">3.75</span></div>
+        <div style="display:grid;grid-template-columns:1fr 108px 88px 96px 58px;align-items:center;padding:10px 14px;border-bottom:1px solid #eceef4;font:12.5px Inter,sans-serif"><span>Check joist bearing, north wall</span><span style="color:#4c505e">J. Hinsperger</span><span class="tag" style="background:#e7e5fe;color:#5d5294">Done</span><span style="display:flex;gap:4px;color:#5d5294"><i class="ph ph-envelope-simple"></i><i class="ph ph-table"></i></span><span style="text-align:right;font-family:ui-monospace,monospace;font-size:11.5px">0.75</span></div>
+        <div style="display:grid;grid-template-columns:1fr 108px 88px 96px 58px;align-items:center;padding:10px 14px;border-bottom:1px solid #eceef4;font:12.5px Inter,sans-serif"><span>Deck diaphragm at shaft</span><span style="color:#4c505e">J. Hinsperger</span><span class="tag" style="background:#e6e9f2;color:#595d6c">Open</span><span style="display:flex;gap:4px;color:#5d5294"><i class="ph ph-pen-nib"></i></span><span style="text-align:right;font-family:ui-monospace,monospace;font-size:11.5px">0.25</span></div>
+        <div style="display:grid;grid-template-columns:1fr 108px 88px 96px 58px;align-items:center;padding:10px 14px;font:12.5px Inter,sans-serif;color:#6b6f7e"><span>Update S-201 for revised bay</span><span>D. Whitfield</span><span class="tag" style="color:#8b8f9e;border:1px dashed #c9cddc">New</span><span style="color:#c1c6d6">—</span><span style="text-align:right;font-family:ui-monospace,monospace;font-size:11.5px">—</span></div>
+      </div>
+    </div>
+
+    <div class="dv-opt" id="1i">
+      <div class="dv-olabel"><a class="dv-oid" href="#1i">1i</a>Swimlanes by person. Answers “who did what, when” in one look, and shows where a day went quiet. Heaviest of the three to build.</div>
+      <div class="dv-card" style="width:520px;padding:16px">
+        <div style="display:grid;grid-template-columns:96px 1fr;gap:9px;font:500 10px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8b8f9e;margin-bottom:9px"><span></span><span style="display:flex;justify-content:space-between"><span>Aug 10</span><span>Aug 11</span><span>Aug 12</span><span>Aug 13</span><span>Aug 14</span></span></div>
+        <div class="dots" style="display:grid;grid-template-columns:96px 1fr;gap:9px;background-color:#f7f8fb;border:1px solid #eceef4;border-radius:8px;padding:11px 12px">
+          <span style="display:flex;align-items:center;gap:6px;font:12px Inter,sans-serif"><span style="width:20px;height:20px;border-radius:50%;background:#5d5294;color:#fff;display:grid;place-items:center;font:600 8px Inter,sans-serif">JH</span>Hinsperger</span>
+          <span style="position:relative;height:22px"><span style="position:absolute;left:0;top:6px;width:36%;height:9px;background:#796cbf;border-radius:5px"></span><span style="position:absolute;left:40%;top:6px;width:26%;height:9px;background:#b5abfc;border-radius:5px"></span><span style="position:absolute;left:76%;top:6px;width:16%;height:9px;background:#d2cefd;border-radius:5px"></span></span>
+          <span style="display:flex;align-items:center;gap:6px;font:12px Inter,sans-serif"><span style="width:20px;height:20px;border-radius:50%;background:#4a6b8a;color:#fff;display:grid;place-items:center;font:600 8px Inter,sans-serif">PA</span>Anand</span>
+          <span style="position:relative;height:22px"><span style="position:absolute;left:56%;top:6px;width:30%;height:9px;background:#796cbf;border-radius:5px"></span></span>
+          <span style="display:flex;align-items:center;gap:6px;font:12px Inter,sans-serif"><span style="width:20px;height:20px;border-radius:50%;background:#4f6f5c;color:#fff;display:grid;place-items:center;font:600 8px Inter,sans-serif">DW</span>Whitfield</span>
+          <span style="position:relative;height:22px"><span style="position:absolute;left:22%;top:6px;width:20%;height:9px;background:#b5abfc;border-radius:5px"></span></span>
+          <span style="display:flex;align-items:center;gap:6px;font:12px Inter,sans-serif;color:#8b8f9e"><span style="width:20px;height:20px;border-radius:50%;background:#7a5b46;color:#fff;display:grid;place-items:center;font:600 8px Inter,sans-serif">MC</span>Cole</span>
+          <span style="position:relative;height:22px"><span style="position:absolute;left:0;top:10px;right:0;height:1px;background:#dcdfe9"></span></span>
+        </div>
+        <div style="margin-top:9px;font:11px Inter,sans-serif;color:#8b8f9e">Bar length is logged hours; click a bar to open that task's chain.</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="dv-next">Try next: “swap the prototype's chain for <a class="dv-oid" href="#1b">1b</a>” · “make <a class="dv-oid" href="#1e">1e</a> the default logging path and keep <a class="dv-oid" href="#1f">1f</a> behind a link” · “build <a class="dv-oid" href="#1h">1h</a> as a toggle next to <a class="dv-oid" href="#1g">1g</a>”</p>
+</section>
+
+</x-dc>
+</body>
+</html>
